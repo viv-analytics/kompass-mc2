@@ -12,6 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="lib/leaflet.css">
 <script src="lib/leaflet.js"></script>
+<script src="lib/wmm2025.min.js"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
 /* VOICE: ruhig, präzise, wie ein gutes Lehrmittel der Alpenclubs – wenig Farbe, feine Linien.
@@ -74,9 +75,9 @@ table.stack{table-layout:fixed}.stack th,.stack td{white-space:normal;overflow-w
 .warn{color:var(--acc);font-weight:500}
 .lvl{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--line) 0 33.3%,#f0c419 33.3% 38.9%,#e8862a 38.9% 44.4%,#d42a20 44.4% 50%,#7b2c8f 50% 100%);position:relative;margin-top:10px}
 .lvl i{position:absolute;top:-5px;width:3px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
-#m2,#m3{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);max-width:1240px;margin:0 auto;padding-top:0}
+#m2,#m3,#m4{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);max-width:1240px;margin:0 auto;padding-top:0}
 main[hidden],#m2[hidden]{display:none!important}
-#m2>div:first-child,#m3>div:first-child{position:sticky;top:12px;align-self:start}
+#m2>div:first-child,#m3>div:first-child,#m4>div:first-child{position:sticky;top:12px;align-self:start}
 .mapbox{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#e9ede4}
 #mapRot{position:absolute;left:-20.72%;top:-20.72%;width:141.43%;height:141.43%;transform-origin:50% 50%}
 #lmap{position:absolute;inset:0;background:#e9ede4}
@@ -103,9 +104,11 @@ main[hidden],#m2[hidden]{display:none!important}
 .mapbar .ctl{flex:1 1 100%;margin:0}.zgrp{display:flex;gap:0}.zgrp .btn{min-width:48px;font-size:20px;line-height:1;padding:0}.zgrp .btn:first-child{border-radius:8px 0 0 8px}.zgrp .btn:last-child{border-radius:0 8px 8px 0;border-left:0}
 .rgrp{display:flex;gap:8px;flex-wrap:wrap}
 .mapbar[hidden],.rgrp[hidden]{display:none}
+#m4[hidden]{display:none}.fig4 svg{display:block;width:100%;height:auto}
+.hl4 td{font-weight:600;color:var(--ink)}
 .tg{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;margin-right:10px}.tg input{width:20px;height:20px;accent-color:var(--acc)}
 a.chip{text-decoration:none}
-@media(max-width:900px){#m2,#m3{grid-template-columns:minmax(0,1fr)}#m2>div:first-child,#m3>div:first-child{position:static}}
+@media(max-width:900px){#m2,#m3,#m4{grid-template-columns:minmax(0,1fr)}#m2>div:first-child,#m3>div:first-child,#m4>div:first-child{position:static}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.fig{position:static}.fig svg{max-height:none}}
 @media(prefers-reduced-motion:no-preference){#cap,#ndl,#arw{transition:transform .35s cubic-bezier(.3,.8,.3,1)}}
 </style>
@@ -380,6 +383,69 @@ a.chip{text-decoration:none}
   </section>
 </main>
 
+<main class="band" id="m4" hidden>
+  <div>
+    <div class="card fig4">
+      <svg id="n3" viewBox="0 0 400 400" role="img" aria-label="Drei Nordrichtungen mit den Winkeln dazwischen"></svg>
+      <div class="row" style="justify-content:space-between"><label class="tg" style="margin:0"><input type="checkbox" id="n3x" checked> Winkel 5-fach vergrössert</label><span class="note" id="n3loc"></span></div>
+    </div>
+    <div class="card fig4">
+      <h3>Was passiert ohne Korrektur?</h3>
+      <svg id="errFig" viewBox="0 0 400 190" role="img" aria-label="Seitliche Abweichung bei falscher Marschrichtung"></svg>
+      <div class="ctl" style="margin:6px 0 0"><label for="errD">Strecke <b id="errDo"></b></label><input type="range" id="errD" min="0.5" max="10" step="0.5" value="5"></div>
+      <div class="stat" id="errOut"></div>
+    </div>
+    <p class="note">Deklination nach dem World Magnetic Model WMM2025 (NOAA NCEI / British Geological Survey), gültig bis November 2029; berechnet direkt in der App. Örtliche Störungen durch Gestein oder Bauten sind im Modell nicht enthalten.</p>
+  </div>
+
+  <section>
+    <div class="card">
+      <h2>Deine Werte</h2>
+      <div id="d4Loc"></div>
+      <div class="row"><button class="btn" id="d4Gps">Standort verwenden</button><a class="btn" href="#karte" style="display:inline-grid;place-items:center;text-decoration:none">Kartenblatt wählen</a></div>
+      <div id="d4Tab"></div>
+    </div>
+
+    <div class="card">
+      <h3>Deklination am MC-2 einstellen</h3>
+      <ol class="field">
+        <li>Kompass umdrehen.</li>
+        <li>Den kleinen Metallschlüssel von der Kordel in die Stellschraube stecken.</li>
+        <li>Drehen, bis die Anzeige auf dem Wert «MC-2 einstellen» oben steht: bei östlicher Abweichung auf der Seite <b>E DECL</b>. Die Skala hat 2°-Striche; ein Wert zwischen zwei Strichen lässt sich nach Augenmass einstellen.</li>
+        <li>Kontrolle: Der Nordpfeil steht jetzt um diesen Winkel gegenüber den Nordlinien verdreht. Ab jetzt liest du am Index direkt die Richtung auf der Karte ab, ohne zu rechnen.</li>
+      </ol>
+      <p class="note">Für die Schweizer Landeskarte stellst du die Abweichung gegenüber <b>Gitternord</b> ein, weil du den Kompass an den Gitterlinien ausrichtest. Der Wert ändert sich langsam (siehe jährliche Änderung); alle paar Jahre nachstellen.</p>
+    </div>
+
+    <div class="card">
+      <h3>Umrechnen ohne Einstellung</h3>
+      <p class="note" style="margin:0">Steht die Korrektur am Kompass auf 0°, rechnest du selbst. Merksatz bei östlicher Abweichung: <b>Von der Karte ins Gelände abziehen, vom Gelände auf die Karte addieren.</b></p>
+      <div class="tabs" role="group" aria-label="Richtung" style="margin:12px 0 8px">
+        <button id="cvK2G" aria-pressed="true">Karte → Gelände</button>
+        <button id="cvG2K" aria-pressed="false">Gelände → Karte</button>
+      </div>
+      <p class="prompt" id="cvQ" style="font-size:22px"></p>
+      <div class="row"><input type="number" id="cvIn" min="0" max="360" step="1" inputmode="numeric" placeholder="Grad" aria-label="Antwort in Grad" style="font:16px Barlow,sans-serif;width:110px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"><button class="btn pri" id="cvChk">Prüfen</button><button class="btn" id="cvNew">Neue Aufgabe</button></div>
+      <div id="cvFb" aria-live="polite"></div>
+    </div>
+
+    <div class="card">
+      <h3>Misst dein iPhone magnetisch oder geografisch?</h3>
+      <div id="d4Phone"></div>
+    </div>
+
+    <div class="card">
+      <h3>Feldübung</h3>
+      <ol class="field">
+        <li>Bestimme hier den Wert für dein Kartenblatt und stelle ihn am MC-2 ein.</li>
+        <li>Miss auf der Karte die Richtung zu einem fernen, sichtbaren Ziel (Kirchturm, Gipfel), mit Ring und Nordlinien an den Gitterlinien.</li>
+        <li>Halte den Kompass waagrecht, dreh dich bis Rot in Rot und schau über den Marschrichtungspfeil: Das Ziel muss genau dort liegen.</li>
+        <li>Wiederhole mit Korrektur 0°: Um wie viel liegst du jetzt daneben? Das ist die Abweichung, die du oben siehst.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
 <script>
 {
 const CX=200,CY=540,RED='#d42a20',INK='#1b1b1b';
@@ -397,7 +463,7 @@ const P=[
 {id:'mittellinie',n:10,name:'Visierlinie im Spiegel',fn:'Hilfslinie: Im Spiegel muss sie durch die Kapselmitte laufen, dann hältst du den Kompass gerade.',dev:'Deckel auf etwa 45° öffnen und auf Augenhöhe halten.',mod:[6,7]},
 {id:'visier',n:11,name:'Kimme, Spiegel, Visierloch',fn:'Mit der Kimme oben am Deckel zielst du auf ein Objekt und siehst im Spiegel gleichzeitig Nadel und Ring. Der Spiegel dient auch als Signalspiegel.',dev:'Kerbe am oberen Deckelrand, Aussparung unten am Spiegel.',mod:[6,7,8]},
 {id:'romer',n:12,name:'Planzeiger 1:25 000 / 1:50 000',fn:'Winkelskala unten rechts. Derselbe Strich bedeutet 250 m bei 1:25 000 und 500 m bei 1:50 000. Damit misst du Distanzen und liest Koordinaten ab.',dev:'Beschriftet mit «0.25 km 1:25000» und «0.5 km 1:50000».',mod:[3,7]},
-{id:'dekl',n:13,name:'Deklinationsskala',fn:'Zeigt, um wie viele Grad der Nordpfeil gegenüber N verstellt ist. So korrigierst du die Abweichung zwischen Karten- und Magnetnord.',dev:'Beschriftet mit E DECL und W DECL. Verstellt wird mit der Stellschraube, das kleine Werkzeug hängt an der Kordel.',mod:[4]},
+{id:'dekl',n:13,name:'Deklinationskorrektur',fn:'Verstellt den Winkel zwischen Nordpfeil und Nordlinien. So zeigt der Index direkt die Kartenrichtung, obwohl die Nadel nach magnetisch Nord zeigt.',dev:'Kompass umdrehen, den kleinen Schlüssel von der Kordel in die Stellschraube stecken und drehen, bis die Anzeige auf dem gewünschten Wert steht (E DECL = Ost, W DECL = West, 2°-Schritte). Den Wert für deinen Ort berechnet Modul 4.',mod:[4]},
 {id:'lupe',n:14,name:'Lupe',fn:'Vergrössert kleine Kartendetails wie Höhenzahlen und Flurnamen.',dev:'Runde Linse links unten auf der Grundplatte.',mod:[2,7]},
 {id:'leucht',n:15,name:'Leuchtmarken',fn:'Nachleuchtende Punkte an Index, Nordpfeil und Nadel für die Orientierung in der Dämmerung.',dev:'Vorher kurz mit einer Lampe anleuchten, dann leuchten sie eine Weile nach.',mod:[5]}
 ];
@@ -523,7 +589,7 @@ document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>
 $('newTask').addEventListener('click',()=>{S.T=5*(2+Math.floor(Math.random()*68));draw()});
 $('tEx').addEventListener('click',()=>setMode('ex'));$('tLv').addEventListener('click',()=>setMode('lv'));$('tQz').addEventListener('click',()=>setMode('qz'));
 $('qGo').addEventListener('click',qStart);
-const LINKS={0:'aufbau',1:'karte',2:'distanz'};
+const LINKS={0:'aufbau',1:'karte',2:'distanz',3:'deklination'};
 $('mods').innerHTML=MODS.map((m,i)=>LINKS[i]!==undefined?`<a class="chip" href="#${LINKS[i]}" data-mod="${LINKS[i]}">${i+1} ${m}</a>`:`<span class="chip">${i+1} ${m}<small>folgt</small></span>`).join('');
 /* ---------- Live-Sensoren ---------- */
 const L={got:false,hx:0,hy:0,n:0,acc:null,beta:null,gamma:null,samples:null,raf:0,held:null,geo:null,cmp:[]};
@@ -872,13 +938,91 @@ $('d3In').addEventListener('keydown',e=>{if(e.key==='Enter')d3Chk()});
 ['psD','psN','psCv'].forEach(id=>$(id).addEventListener('input',psCalc));
 $('psA').addEventListener('click',()=>psGps('A'));$('psB').addEventListener('click',()=>psGps('B'));
 psCalc();d3Stat();
+/* ---------- Modul 4: Deklination ---------- */
+const D4={gps:null,ex:true,cv:{dir:'k2g',q:null}};
+function d4Loc(){
+  if(D4.gps)return{lat:D4.gps[0],lon:D4.gps[1],label:'dein Standort (GPS)'};
+  if(SH.sel){const b=SH.sel.bbox,[la,lo]=wgs((b[0]+b[2])/2,(b[1]+b[3])/2);return{lat:la,lon:lo,label:`Mitte von LK${SH.sel.scale} ${SH.sel.nr} ${SH.sel.name}`}}
+  return null;
+}
+const sgn=(v,d=2)=>`${Math.abs(v).toFixed(d)}° ${v>=0?'Ost':'West'}`;
+function d4Vals(){
+  const l=d4Loc();if(!l||!window.WMM)return null;const now=new Date(),ny=new Date(now.getTime()+365.25*864e5);
+  const dec=WMM.decl(l.lat,l.lon,now),ch=WMM.decl(l.lat,l.lon,ny)-dec,cv=convAt([l.lat,l.lon]);
+  return{l,dec,ch,cv,gm:dec-cv,date:now};
+}
+function d4Draw(){
+  const V=d4Vals();
+  $('d4Loc').innerHTML=V?`<p class="note" style="margin:6px 0 0">Ort: ${esc(V.l.label)} · Stand ${V.date.toLocaleDateString('de-CH')}</p>`:`<p class="warn">Wähle ein Kartenblatt in Modul 2 oder verwende deinen Standort. Die Deklination hängt vom Ort ab.</p>`;
+  $('n3loc').textContent=V?V.l.label:'';
+  if(!V){$('d4Tab').innerHTML='';$('n3').innerHTML='';$('errFig').innerHTML='';$('errOut').innerHTML='';d4Phone(null);cvNew();return}
+  const set=Math.round(V.gm*2)/2;
+  $('d4Tab').innerHTML=`<table class="kv" style="margin-top:10px"><thead><tr><th>Grösse</th><th>Wert</th></tr></thead><tbody>
+   <tr><td>Deklination δ (magnetisch gegenüber geografisch Nord)</td><td>${sgn(V.dec)}</td></tr>
+   <tr><td>Unsicherheit des Modells</td><td>± 0.4°</td></tr>
+   <tr><td>Jährliche Änderung</td><td>${V.ch>=0?'+':'−'}${Math.abs(V.ch).toFixed(2)}° / Jahr</td></tr>
+   <tr><td>Meridiankonvergenz γ (Gitternord gegenüber geografisch Nord)</td><td>${sgn(V.cv)}</td></tr>
+   <tr class="hl4"><td>Magnetisch gegenüber Gitternord (δ − γ)</td><td>${sgn(V.gm)}</td></tr>
+   <tr class="hl4"><td>MC-2 einstellen</td><td>≈ ${set.toFixed(1)}° ${set>=0?'E':'W'}</td></tr></tbody></table>
+   <p class="note">Die Nadel zeigt hier um ${Math.abs(V.gm).toFixed(1)}° ${V.gm>=0?'östlich (rechts)':'westlich (links)'} der Gitterlinien. Ohne Korrektur machst du diesen Winkelfehler bei jeder Richtung, die du von der Karte überträgst.</p>`;
+  /* Abbildung drei Nordrichtungen */
+  const F=$('n3x').checked?5:1,O=[200,370],R=300,ang=a=>a*F;
+  const tip=a=>[O[0]+R*Math.sin(ang(a)*Math.PI/180),O[1]-R*Math.cos(ang(a)*Math.PI/180)];
+  const arc=(a0,a1,r)=>{const p=a=>[O[0]+r*Math.sin(ang(a)*Math.PI/180),O[1]-r*Math.cos(ang(a)*Math.PI/180)],[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 ${a1>a0?1:0} ${x1.toFixed(1)} ${y1.toFixed(1)}`};
+  const arr=(a,col,w,lab,dy)=>{const[x,y]=tip(a);return`<line x1="${O[0]}" y1="${O[1]}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="${w}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="${col}"/><text x="${x.toFixed(1)}" y="${(y-10+dy).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="${col}" font-family="Barlow">${lab}</text>`};
+  const mid=(a0,a1,r)=>{const a=ang((a0+a1)/2)*Math.PI/180;return[O[0]+r*Math.sin(a),O[1]-r*Math.cos(a)]};
+  const lb=(a,r,t,col,left)=>{const q=ang(a)*Math.PI/180,x=O[0]+r*Math.sin(q),y=O[1]-r*Math.cos(q);return`<text x="${(x+(left?-8:8)).toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${left?'end':'start'}" font-size="12" fill="${col}" font-family="Barlow">${t}</text>`};
+  $('n3').innerHTML=`<path d="${arc(0,V.cv,110)}" fill="none" stroke="#1f5fbf" stroke-width="1.2"/>${lb(0,110,'γ = '+Math.abs(V.cv).toFixed(2)+'°','#1f5fbf',true)}
+   <path d="${arc(V.cv,V.dec,170)}" fill="none" stroke="var(--acc)" stroke-width="1.2"/>${lb(V.dec,170,'δ − γ = '+Math.abs(V.gm).toFixed(2)+'°','var(--acc)',V.dec<0)}
+   <path d="${arc(0,V.dec,230)}" fill="none" stroke="var(--mut)" stroke-width="1" stroke-dasharray="3 3"/>${lb(V.dec,230,'δ = '+Math.abs(V.dec).toFixed(2)+'°','var(--mut)',V.dec<0)}
+   ${arr(0,'var(--ink)',1.6,'Geografisch',0)}${arr(V.cv,'#1f5fbf',1.6,'Gitter',-16)}${arr(V.dec,'var(--acc)',2.2,'Magnetisch',-32)}
+   <circle cx="${O[0]}" cy="${O[1]}" r="4" fill="var(--ink)"/>`;
+  d4Err(V);d4Phone(V);if(!D4.cv.q)cvNew();
+}
+function d4Err(V){
+  const km=+$('errD').value,e=Math.abs(V.gm),lat=km*1000*Math.tan(e*Math.PI/180),F=$('n3x').checked?5:1;
+  $('errDo').textContent=km.toLocaleString('de-CH')+' km';
+  const x0=24,y0=150,L=350,a=Math.min(80,e*F)*Math.PI/180,sg=V.gm>=0?-1:1;
+  const x1=x0+L*Math.cos(a),y1=y0+sg*L*Math.sin(a);
+  $('errFig').innerHTML=`<line x1="${x0}" y1="${y0}" x2="${x0+L}" y2="${y0}" stroke="var(--ink)" stroke-width="1.6"/><circle cx="${x0+L}" cy="${y0}" r="5" fill="var(--ink)"/><text x="${x0+L}" y="${y0+20}" text-anchor="end" font-size="12" fill="var(--ink)" font-family="Barlow">Ziel</text>
+   <line x1="${x0}" y1="${y0}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4" fill="var(--acc)"/>
+   <line x1="${x0+L}" y1="${y0}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="var(--acc)" stroke-width="1"/>
+   <text x="${(x1-8).toFixed(1)}" y="${(y1+(sg<0?-8:16)).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--acc)" font-family="Barlow">ohne Korrektur</text>
+   <circle cx="${x0}" cy="${y0}" r="4" fill="var(--ink)"/><text x="${x0}" y="${y0+20}" font-size="12" fill="var(--ink)" font-family="Barlow">Start</text>
+   <text x="${x0}" y="20" font-size="11" fill="var(--mut)" font-family="Barlow">${F>1?'Winkel 5-fach vergrössert':'massstabsgetreu'}</text>`;
+  $('errOut').innerHTML=`<span class="big">${Math.round(lat)} m</span><span>seitlich daneben nach ${km.toLocaleString('de-CH')} km bei ${e.toFixed(1)}° Fehler. Faustregel: 1° ≈ 17 m pro km.</span>`;
+}
+function d4Phone(V){
+  const c=L.cmp||[];
+  if(!V){$('d4Phone').innerHTML='';return}
+  if(c.length<3){$('d4Phone').innerHTML=`<p class="note" style="margin:0">Dafür brauchst du mindestens 3 Vergleichsmessungen in Modul 1 › Live mit iPhone › «MC-2 gegen iPhone», gemessen mit Korrektur 0° am MC-2. Bisher: ${c.length}.</p>`;return}
+  const d=c.map(r=>norm(r.i-r.m)),m=d.reduce((a,b)=>a+b,0)/d.length,sd=Math.sqrt(d.reduce((a,b)=>a+(b-m)**2,0)/(d.length-1)),se=sd/Math.sqrt(d.length);
+  const dm=Math.abs(m),dt=Math.abs(m-V.dec),verdict=dm<dt?'magnetisch Nord':'geografisch Nord',clear=dm<dt?(dm<=2*se&&dt>2*se):(dt<=2*se&&dm>2*se);
+  $('d4Phone').innerHTML=`<table class="kv"><tbody><tr><td>Mittlere Abweichung iPhone − MC-2</td><td>${m>=0?'+':'−'}${Math.abs(m).toFixed(1)}° (± ${se.toFixed(1)}°, n = ${d.length})</td></tr>
+   <tr><td>Erwartet bei magnetisch Nord</td><td>0°</td></tr><tr><td>Erwartet bei geografisch Nord</td><td>+${V.dec.toFixed(1)}°</td></tr></tbody></table>
+   <p style="margin:8px 0 0"><b>${clear?'Ergebnis':'Tendenz'}: ${verdict}.</b> ${clear?'Der erwartete Wert liegt innerhalb, der andere ausserhalb der doppelten Messunsicherheit.':'Die Streuung ist noch zu gross für ein klares Urteil. Mehr Messungen helfen, am besten zu verschiedenen Zielen.'}</p>
+   <p class="note">Angegeben ist der Mittelwert ± Standardfehler. Voraussetzung: Korrektur am MC-2 stand beim Messen auf 0°.</p>`;
+}
+/* Übung Umrechnen */
+function cvNew(){const V=d4Vals();if(!V){$('cvQ').textContent='Zuerst Ort wählen.';D4.cv.q=null;return}
+  const a=5*Math.floor(Math.random()*72),g=Math.round(V.gm);D4.cv.q={a,g};$('cvIn').value='';$('cvFb').innerHTML='';
+  $('cvQ').textContent=D4.cv.dir==='k2g'?`Karte: ${a}° → am Kompass (Korrektur 0°)?`:`Kompass: ${a}° → Richtung auf der Karte?`}
+function cvChk(){const q=D4.cv.q;if(!q)return;const v=+$('cvIn').value;if($('cvIn').value===''){$('cvFb').innerHTML='<p class="warn">Antwort eingeben.</p>';return}
+  const want=((D4.cv.dir==='k2g'?q.a-q.g:q.a+q.g)%360+360)%360,ok=Math.abs(norm(v-want))<=1;
+  $('cvFb').innerHTML=`<div class="stat ${ok?'good':''}" style="margin-top:10px"><span class="big">${want}°</span><span>${ok?'Richtig.':'Nicht ganz.'} ${D4.cv.dir==='k2g'?`${q.a}° − ${q.g}° = ${want}°: Die Nadel zeigt ${q.g}° ${q.g>=0?'östlich':'westlich'} von Gitternord, darum ist die Kompasszahl ${q.g>=0?'kleiner':'grösser'}.`:`${q.a}° + ${q.g}° = ${want}°.`}</span></div>`}
+$('n3x').addEventListener('change',d4Draw);$('errD').addEventListener('input',()=>{const V=d4Vals();if(V)d4Err(V)});
+$('d4Gps').addEventListener('click',()=>{if(!navigator.geolocation)return;$('d4Loc').innerHTML='<p class="note">Suche GPS …</p>';
+  navigator.geolocation.getCurrentPosition(p=>{D4.gps=[p.coords.latitude,p.coords.longitude];D4.cv.q=null;d4Draw()},e=>{$('d4Loc').innerHTML=`<p class="warn">${geoErr(e)}</p>`},{enableHighAccuracy:false,timeout:20000,maximumAge:600000})});
+[['cvK2G','k2g'],['cvG2K','g2k']].forEach(([id,d])=>$(id).addEventListener('click',()=>{D4.cv.dir=d;$('cvK2G').setAttribute('aria-pressed',d==='k2g');$('cvG2K').setAttribute('aria-pressed',d==='g2k');cvNew()}));
+$('cvChk').addEventListener('click',cvChk);$('cvNew').addEventListener('click',cvNew);$('cvIn').addEventListener('keydown',e=>{if(e.key==='Enter')cvChk()});
 /* ---------- Navigation ---------- */
-const SUBS={aufbau:'Modul 1 von 9: Aufbau. Tippe auf die Teile des Geräts, dreh Ring und Gerät, und prüf dein Wissen im Quiz. Danach jeden Schritt mit dem echten Kompass nachvollziehen.',karte:'Modul 2 von 9: Orientierung auf der Karte. Wähle dein Kartenblatt, norde es mit dem Kompass ein und lerne die drei Nordrichtungen kennen.',distanz:'Modul 3 von 9: Distanz messen. Miss Strecken auf deinem Kartenblatt, schätze Distanzen, berechne Gehzeiten und bestimme deinen Schrittmassstab.'};
-function route(){const h=location.hash.replace('#','');const k=['karte','distanz'].includes(h)?h:'aufbau';
-  $('m1').hidden=k!=='aufbau';$('m2').hidden=k!=='karte';$('m3').hidden=k!=='distanz';$('sub').textContent=SUBS[k];
+const SUBS={aufbau:'Modul 1 von 9: Aufbau. Tippe auf die Teile des Geräts, dreh Ring und Gerät, und prüf dein Wissen im Quiz. Danach jeden Schritt mit dem echten Kompass nachvollziehen.',karte:'Modul 2 von 9: Orientierung auf der Karte. Wähle dein Kartenblatt, norde es mit dem Kompass ein und lerne die drei Nordrichtungen kennen.',deklination:'Modul 4 von 9: Deklination. Warum die Nadel nicht genau zum Kartenrand zeigt, wie gross die Abweichung an deinem Ort ist und wie du sie am MC-2 einstellst.',distanz:'Modul 3 von 9: Distanz messen. Miss Strecken auf deinem Kartenblatt, schätze Distanzen, berechne Gehzeiten und bestimme deinen Schrittmassstab.'};
+function route(){const h=location.hash.replace('#','');const k=['karte','distanz','deklination'].includes(h)?h:'aufbau';
+  $('m1').hidden=k!=='aufbau';$('m2').hidden=k!=='karte';$('m3').hidden=k!=='distanz';$('m4').hidden=k!=='deklination';$('sub').textContent=SUBS[k];
   document.querySelectorAll('#mods [data-mod]').forEach(a=>a.classList.toggle('on',a.dataset.mod===k));
   if(k==='karte'){m2Init();if(M.map)setTimeout(()=>{M.map.invalidateSize();m2Draw()},50)}
-  if(k==='distanz')d3Setup();}
+  if(k==='distanz')d3Setup();
+  if(k==='deklination')d4Draw();}
 window.addEventListener('hashchange',route);route();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 draw();
@@ -889,7 +1033,7 @@ draw();
     <h3 style="margin-top:12px">Unabhängiges Lernprojekt</h3>
     <p>Nordwärts ist nicht mit Suunto verbunden und wird nicht von Suunto unterstützt. «Suunto» und «MC-2» sind Marken ihrer Inhaberin und werden nur zur Bezeichnung des Geräts verwendet. Die Kompassgrafik ist eine eigene schematische Darstellung.</p>
     <h3>Quellen</h3>
-    <p>Landeskarten, Blatteinteilung, Wanderwege und Höhenmodell: © swisstopo, Open Government Data. Routen entlang Wegen: <a href="https://brouter.de" target="_blank" rel="noopener">BRouter</a> mit Daten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL). Kartenbibliothek <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> (BSD-2-Clause), Schrift Barlow (SIL Open Font License). Beides wird von dieser Website selbst ausgeliefert.</p>
+    <p>Landeskarten, Blatteinteilung, Wanderwege und Höhenmodell: © swisstopo, Open Government Data. Routen entlang Wegen: <a href="https://brouter.de" target="_blank" rel="noopener">BRouter</a> mit Daten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL). Kartenbibliothek <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> (BSD-2-Clause), Schrift Barlow (SIL Open Font License). Deklination: World Magnetic Model WMM2025 (NOAA NCEI / British Geological Survey), berechnet mit der Bibliothek geomagnetism (Apache-2.0). Beides wird von dieser Website selbst ausgeliefert.</p>
     <h3>Lizenz</h3>
     <p>Code: MIT. Lerninhalte (Texte, Übungen, Kompassgrafik): CC BY 4.0. © 2026 Vivian Steiger (viv-analytics). Details im <a href="https://github.com/viv-analytics/kompass-mc2" target="_blank" rel="noopener">Repository</a>.</p>
     <h3>Datenschutz</h3>

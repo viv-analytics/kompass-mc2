@@ -29,7 +29,7 @@ Nordwärts ist eine interaktive Lern-App für den Spiegelkompass Suunto MC-2. Si
 | 1 | Live mit iPhone | ✅ | iPhone-Kompass, Vergleichstabelle MC-2 gegen iPhone, Hangneigung über den Lagesensor, Standort in LV95 |
 | 2 | Orientierung auf der Karte | ✅ | Eigenes Kartenblatt wählen (LK25 oder LK50, nach Nummer, Name oder Standort), Karte einnorden, drei Nordrichtungen mit berechneter Abweichung von Gitternord, Live-Einnorden mit dem iPhone |
 | 3 | Distanz messen | ✅ | Strecken entlang Wegen oder als Luftlinie, Weglänge in km und cm auf der Papierkarte, Höhenprofil, Gehzeit nach bfu-Faustregel und DIN 33466, Distanzen schätzen, Schrittmassstab mit GPS-Hilfe |
-| 4 | Deklination | geplant | Magnetisch gegenüber geografisch Nord, Einstellen der Deklination am MC-2 |
+| 4 | Deklination | ✅ | Deklination nach WMM2025 für Kartenblatt oder Standort, Meridiankonvergenz, Wert für den MC-2 (magnetisch gegenüber Gitternord), Abbildung der drei Nordrichtungen, Fehler ohne Korrektur, Umrechnungsübung, Auswertung der Vergleichsmessungen MC-2 gegen iPhone |
 | 5 | Navigieren | geplant | Marschrichtung von der Karte ins Gelände übertragen |
 | 6 | Anpeilen | geplant | Mit Spiegel und Kimme ein Ziel anpeilen, Azimut ablesen |
 | 7 | Standort bestimmen | geplant | Rückwärtseinschnitt mit zwei bis drei Peilungen, Kontrolle per GPS |
@@ -58,6 +58,7 @@ Sensoren und Standort funktionieren nur über HTTPS. In der claude.ai-Vorschau s
 | Wanderwege | swisstopo WMTS (`ch.swisstopo.swisstlm3d-wanderwege`) | Overlay in Modul 3 | wie oben |
 | Höhenprofil | swisstopo Profil-Dienst (`/rest/services/profile.json`) | Auf-/Abstieg und Profil in Modul 3 | wie oben |
 | Routen entlang Wegen | [BRouter](https://brouter.de), Profil `hiking-mountain` | Weglänge in Modul 3 | Wegdaten © OpenStreetMap-Mitwirkende (ODbL); öffentlicher Server, faire Nutzung |
+| Deklination | World Magnetic Model WMM2025 (NOAA NCEI / BGS), gültig bis November 2029; berechnet mit [geomagnetism](https://github.com/naturalatlas/geomagnetism) (`lib/wmm2025.min.js`) | Modul 4 | WMM: gemeinfrei (US-Regierung); Bibliothek Apache-2.0, Lizenztext in `lib/GEOMAGNETISM-LICENSE.txt` |
 | Kartenbibliothek | [Leaflet](https://leafletjs.com) 1.9.4, selbst ausgeliefert (`lib/`) | Kartendarstellung | BSD-2-Clause, Lizenztext in `lib/LEAFLET-LICENSE.txt` |
 | Schrift | Barlow / Barlow Condensed, selbst ausgeliefert (`fonts/`) | Typografie | SIL Open Font License, Lizenztext in `fonts/OFL.txt` |
 
@@ -86,6 +87,9 @@ Näherungsformeln von swisstopo, Genauigkeit etwa 1 m. Kontrollpunkt: Die alte S
 ### Gitternord und Meridiankonvergenz
 Die senkrechten Gitterlinien der Landeskarte (LV95) zeigen nicht genau nach geografisch Nord. Die App berechnet die Abweichung für den aktuellen Kartenausschnitt numerisch: Sie rechnet einen Punkt 2 km gitter-nördlich zurück nach WGS84 und bestimmt dessen Richtung. Beispiel Winterthur: +0,93°, also östlich.
 
+### Deklination
+WMM2025 wird im Browser ausgewertet (Ort und heutiges Datum). Kontrolle gegen den NOAA-Rechner: Winterthur (47.50° N, 8.724° E) am 06.12.2026 ergibt 3.708°; NOAA gibt 3.70821° ± 0.36° an. Für die Landeskarte zählt die Abweichung gegenüber Gitternord: δ − γ (Winterthur ≈ 2.8° Ost).
+
 ### Hangneigung mit dem iPhone
 Aus den Lagewinkeln des Geräts (β nach vorne/hinten, γ seitlich) ergibt sich die Neigung der Geräteebene zur Horizontalen:
 
@@ -112,7 +116,7 @@ Karten-cm × Massstabszahl / 100 = Meter im Gelände. Bei 1:25 000 entspricht 1 
 - **Routen entlang Wegen:** Sie folgen dem OpenStreetMap-Wegnetz, nicht dem offiziellen Wanderwegnetz. Zur Kontrolle lassen sich die swisstopo-Wanderwege einblenden.
 - **Höhenprofil:** Es folgt der berechneten Route bzw. der Luftlinie. Kleine Höhenschwankungen summieren sich zum Auf- und Abstieg.
 - **Schrittmassstab mit GPS:** Die Ungenauigkeit von Start und Ziel addiert sich (meist ±10–20 m). Darum mindestens 200 m messen.
-- **Deklination:** In der Schweiz beträgt sie wenige Grad Ost. Der genaue Wert folgt in Modul 4.
+- **Deklination:** Das globale Modell (± 0.4°) kennt keine örtlichen Störungen durch Gestein oder Bauten.
 
 ## Architektur
 
@@ -122,6 +126,7 @@ flowchart LR
     M1["Modul 1<br>Aufbau + Live"]
     M2["Modul 2<br>Einnorden"]
     M3["Modul 3<br>Distanz"]
+    M4["Modul 4<br>Deklination<br>(WMM2025 lokal)"]
     LS[("localStorage<br>Kartenblatt, Fortschritt,<br>Messungen")]
   end
   SW["sw.js<br>Offline-Cache"] --- App
@@ -129,13 +134,13 @@ flowchart LR
   W["swisstopo WMTS<br>Karten, Wanderwege"] --> M2 & M3
   A["swisstopo API<br>Blatteinteilung, Profil"] --> M2 & M3
   B["BRouter<br>Routing (OSM)"] --> M3
-  M1 & M2 & M3 --- LS
+  M1 & M2 & M3 & M4 --- LS
 ```
 
 | Datei | Zweck |
 |---|---|
 | `index.html` | Gesamte App: Markup, CSS, JavaScript |
-| `lib/` | Leaflet 1.9.4 mit Lizenz |
+| `lib/` | Leaflet 1.9.4 und WMM2025-Bibliothek, mit Lizenzen |
 | `fonts/` | Barlow-Schriften mit Lizenz |
 | `sw.js` | Service Worker: eigene Dateien zuerst aus dem Netz, offline aus dem Cache; Leaflet, Schriften und besuchte Kartenkacheln liegen im Offline-Cache |
 | `manifest.webmanifest` | Web-App-Manifest für den Home-Bildschirm |
@@ -158,8 +163,7 @@ Kartenfunktionen brauchen Internetzugang. iPhone-Sensoren lassen sich nur über 
 
 ## Roadmap
 
-- Module 4–9 (siehe Tabelle oben)
-- Deklination: Abweichung zwischen magnetisch und geografisch Nord aus den Feldmessungen gegenüber dem iPhone ableiten
+- Module 5–9 (siehe Tabelle oben)
 - Native iOS-App (SwiftUI, CoreLocation) mit magnetischer und geografischer Richtung, Offline-Karten
 
 ## Lizenz
