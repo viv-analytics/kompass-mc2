@@ -49,11 +49,18 @@ Das gewählte Kartenblatt gilt für alle Kartenmodule und wird lokal auf dem Ger
 
 Sensoren und Standort funktionieren nur über HTTPS. In der claude.ai-Vorschau sind sie gesperrt.
 
+### Kartenblatt und Offline-Nutzung
+
+- Das Kartenblatt wählst du einmal oben über **Kartenblatt wählen** (Massstab, dann Nummer, Name oder Standort). Es gilt für alle Module mit Karte (2, 3, 5, 6, 7, 9) und bleibt im Browser gespeichert.
+- Im selben Panel lädt **Blatt offline speichern** die Kacheln des Blatts in einen eigenen Speicher: Landeskarte bis Zoomstufe 15 (LK25) bzw. 14 (LK50), dazu Wanderwege und Hangneigung über 30°. Das sind rund 2000 Kacheln. Abbrechen, Aktualisieren (lädt nur Fehlendes) und Löschen sind möglich.
+- Offline gehen nur Kartenanzeige und alle Rechnungen. Blattsuche, Routen entlang Wegen (BRouter) und Höhenprofile brauchen Netz.
+- Besuchte Kacheln landen zusätzlich in einem Laufzeit-Cache, der auf 2500 Kacheln begrenzt ist (älteste fliegen zuerst raus).
+
 ## Datenquellen und Lizenzen
 
 | Daten | Quelle | Nutzung in der App | Bedingungen |
 |---|---|---|---|
-| Landeskarten 1:25 000 / 1:50 000 | swisstopo WMTS (`ch.swisstopo.pixelkarte-farbe-pk25.noscale`, `…-pk50.noscale`) | Kartenhintergrund in Modul 2 und 3 | Open Government Data, Quellenangabe «© swisstopo» |
+| Landeskarten 1:25 000 / 1:50 000 | swisstopo WMTS (`ch.swisstopo.pixelkarte-farbe-pk25.noscale`, `…-pk50.noscale`) | Kartenhintergrund in den Modulen 2, 3, 5, 6, 7, 9 | Open Government Data, Quellenangabe «© swisstopo» |
 | Blatteinteilung LK25 / LK50 | swisstopo API (`ch.swisstopo.pixelkarte-pk25.metadata`, `…-pk50.metadata`) | Kartenblatt suchen nach Nummer, Name, Standort | wie oben |
 | Wanderwege | swisstopo WMTS (`ch.swisstopo.swisstlm3d-wanderwege`) | Overlay in Modul 3 | wie oben |
 | Hangneigungsklassen ab 30° | swisstopo WMTS (`ch.swisstopo.hangneigung-ueber_30`) | Overlay in Modul 9 | wie oben |
@@ -123,7 +130,7 @@ Karten-cm × Massstabszahl / 100 = Meter im Gelände. Bei 1:25 000 entspricht 1 
 
 ```mermaid
 flowchart LR
-  subgraph App["index.html (Vanilla JS, eine Datei)"]
+  subgraph App["index.html + js/ (Vanilla JS, ohne Build)"]
     M1["Modul 1<br>Aufbau + Live"]
     M2["Modul 2<br>Einnorden"]
     M3["Modul 3<br>Distanz"]
@@ -135,7 +142,7 @@ flowchart LR
     M9["Modul 9<br>Hangneigung"]
     LS[("localStorage<br>Kartenblatt, Fortschritt,<br>Messungen")]
   end
-  SW["sw.js<br>Offline-Cache"] --- App
+  SW["sw.js<br>App-Cache, Kachel-Cache (2500),<br>Offline-Blätter"] --- App
   S["iPhone-Sensoren<br>Ausrichtung, Lage, GPS"] --> M1 & M2 & M3
   W["swisstopo WMTS<br>Karten, Wanderwege"] --> M2 & M3 & M5 & M6 & M7 & M9
   A["swisstopo API<br>Blatteinteilung, Profil"] --> M2 & M3
@@ -145,10 +152,19 @@ flowchart LR
 
 | Datei | Zweck |
 |---|---|
-| `index.html` | Gesamte App: Markup, CSS, JavaScript |
+| `index.html` | Markup aller Module |
+| `css/app.css` | Gestaltung |
+| `js/core.js` | Gemeinsame Helfer: Koordinaten LV95 ↔ WGS84, Meridiankonvergenz, Formatierung |
+| `js/sheet.js` | Globale Blattwahl (swisstopo-API) und gemeinsamer Kartenaufbau (Landeskarte, km-Gitter, Zoom/Home-Knöpfe) |
+| `js/offline.js` | Offline-Paket pro Kartenblatt |
+| `js/sensors.js` | iPhone-Sensoren: Ausrichtung, Neigung, GPS |
+| `js/m1-aufbau.js` … `js/m9-hangneigung.js` | Je ein Modul |
+| `js/app.js` | Navigation, Routing, Service-Worker-Registrierung |
+| `tests/` | Browser-Tests (pytest + Playwright, swisstopo und BRouter gemockt) |
+| `.github/workflows/tests.yml` | Führt die Tests bei jedem Push aus |
 | `lib/` | Leaflet 1.9.4 und WMM2025-Bibliothek, mit Lizenzen |
 | `fonts/` | Barlow-Schriften mit Lizenz |
-| `sw.js` | Service Worker: eigene Dateien zuerst aus dem Netz, offline aus dem Cache; Leaflet, Schriften und besuchte Kartenkacheln liegen im Offline-Cache |
+| `sw.js` | Service Worker: eigene Dateien zuerst aus dem Netz, offline aus dem Cache; Kacheln aus Offline-Blatt oder begrenztem Laufzeit-Cache |
 | `manifest.webmanifest` | Web-App-Manifest für den Home-Bildschirm |
 | `icon-*.png` | App-Symbole |
 
@@ -164,6 +180,17 @@ python3 -m http.server 8000
 ```
 
 Kartenfunktionen brauchen Internetzugang. iPhone-Sensoren lassen sich nur über HTTPS testen, also auf GitHub Pages.
+
+Die Skripte werden als klassische `<script>`-Dateien in fester Reihenfolge geladen (core, sheet, offline, sensors, m1…m9, app) und teilen sich den globalen Gültigkeitsbereich. Leaflet heisst intern `LF`.
+
+**Tests:**
+
+```bash
+pip install pytest playwright && python -m playwright install chromium
+cd tests && pytest -q
+```
+
+Geprüft wird jedes Modul bei 1280 px und 390 px Breite: keine JavaScript-Fehler, nichts ragt über den Rand, Kernrechnungen (Gehzeit, Deklination, Marschrichtung, Kreuzpeilung, Klinometer, LV95) stimmen.
 
 **Deployment:** Jeder Push auf `main` wird über GitHub Pages veröffentlicht. Bei Änderungen die Cache-Version `V` in `sw.js` erhöhen, damit installierte Apps die neue Version laden.
 

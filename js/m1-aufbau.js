@@ -13,7 +13,7 @@ const P=[
 {id:'mittellinie',n:10,name:'Visierlinie im Spiegel',fn:'Hilfslinie: Im Spiegel muss sie durch die Kapselmitte laufen, dann hältst du den Kompass gerade.',dev:'Deckel auf etwa 45° öffnen und auf Augenhöhe halten.',mod:[6,7]},
 {id:'visier',n:11,name:'Kimme, Spiegel, Visierloch',fn:'Mit der Kimme oben am Deckel zielst du auf ein Objekt und siehst im Spiegel gleichzeitig Nadel und Ring. Der Spiegel dient auch als Signalspiegel.',dev:'Kerbe am oberen Deckelrand, Aussparung unten am Spiegel.',mod:[6,7,8]},
 {id:'romer',n:12,name:'Planzeiger 1:25 000 / 1:50 000',fn:'Winkelskala unten rechts. Derselbe Strich bedeutet 250 m bei 1:25 000 und 500 m bei 1:50 000. Damit misst du Distanzen und liest Koordinaten ab.',dev:'Beschriftet mit «0.25 km 1:25000» und «0.5 km 1:50000».',mod:[3,7]},
-{id:'dekl',n:13,name:'Deklinationskorrektur',fn:'Verstellt den Winkel zwischen Nordpfeil und Nordlinien. So zeigt der Index direkt die Kartenrichtung, obwohl die Nadel nach magnetisch Nord zeigt.',dev:'Kompass umdrehen, den kleinen Schlüssel von der Kordel in die Stellschraube stecken und drehen, bis die Anzeige auf dem gewünschten Wert steht (E DECL = Ost, W DECL = West, 2°-Schritte). Den Wert für deinen Ort berechnet Modul 4.',mod:[4]},
+{id:'dekl',n:13,name:'Deklinationskorrektur',fn:'Verstellt den Winkel zwischen Nordpfeil und Nordlinien. So zeigt der Index direkt die Kartenrichtung, obwohl die Nadel nach magnetisch Nord zeigt. Abgelesen wird am Ende des Nordpfeils auf der roten Skala unten in der Kapsel: Dieselbe Skala dient auch als Klinometerskala (0 bis 90° nach E und W, alle 20° beschriftet).',dev:'Kompass umdrehen, den kleinen Schlüssel von der Kordel in die Stellschraube stecken und drehen, bis die Anzeige auf dem gewünschten Wert steht (E DECL = Ost, W DECL = West, 2°-Schritte). Den Wert für deinen Ort berechnet Modul 4.',mod:[4]},
 {id:'lupe',n:14,name:'Lupe',fn:'Vergrössert kleine Kartendetails wie Höhenzahlen und Flurnamen.',dev:'Runde Linse links unten auf der Grundplatte.',mod:[2,7]},
 {id:'leucht',n:15,name:'Leuchtmarken',fn:'Nachleuchtende Punkte an Index, Nordpfeil und Nadel für die Orientierung in der Dämmerung.',dev:'Vorher kurz mit einer Lampe anleuchten, dann leuchten sie eine Weile nach.',mod:[5]}
 ];
@@ -55,11 +55,11 @@ c+=`<circle cx="${CX}" cy="${CY}" r="119" fill="#1d1d1d"/>`;
 ['N','NE','E','SE','S','SW','W','NW'].forEach((t,i)=>c+=`<text x="${CX}" y="${CY-106}" font-size="${i%2?9:12}" font-weight="700" text-anchor="middle" fill="#f2f2ee" font-family="Barlow" transform="rotate(${i*45} ${CX} ${CY})">${t}</text>`);
 c+=`</g><circle data-p="kapsel" cx="${CX}" cy="${CY}" r="102" fill="#f6f6f2" stroke="#2a2a2a" stroke-width="3"/>`;
 c+=`<g data-p="linien">`;[-58,-30,30,58].forEach(x=>{const h=Math.sqrt(96*96-x*x);c+=`<line x1="${CX+x}" x2="${CX+x}" y1="${f(CY-h)}" y2="${f(CY+h)}" stroke="${RED}" stroke-width="1.3"/><line x1="${CX+x}" x2="${CX+x}" y1="${f(CY-h)}" y2="${f(CY+h)}" stroke="transparent" stroke-width="10"/>`});c+=`</g>`;
-c+=`<g data-p="dekl">`;for(let d=-30;d<=30;d+=2){const[x1,y1]=pol(99,d),[x2,y2]=pol(d%10?95:91,d);c+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${RED}" stroke-width=".7"/>`}c+=`</g>`;
 c+=`<g data-p="klino">`;for(let d=90;d<=270;d+=2){const[x1,y1]=pol(99,d),[x2,y2]=pol(d%10?95:91,d);c+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${RED}" stroke-width=".7"/>`}
 [20,40,60,80].forEach(v=>[180-v,180+v].forEach(a=>{const[x,y]=pol(84,a);c+=`<text x="${f(x)}" y="${f(y+3)}" font-size="7.5" text-anchor="middle" fill="${RED}" font-family="Barlow">${v}</text>`}));
 c+=`<line x1="${CX}" y1="${CY-14}" x2="${CX}" y2="${CY+86}" stroke="${INK}" stroke-width="2"/><path d="M${CX-5} ${CY+76} L${CX} ${CY+90} L${CX+5} ${CY+76}Z" fill="${INK}"/><line x1="${CX}" y1="${CY}" x2="${CX}" y2="${CY+86}" stroke="transparent" stroke-width="12"/></g>`;
-c+=`<g id="arw"><path data-p="nordpfeil" d="M${CX-11} ${CY+28} V${CY-60} L${CX} ${CY-80} L${CX+11} ${CY-60} V${CY+28} Z" fill="rgba(212,42,32,.06)" stroke="${RED}" stroke-width="3" stroke-linejoin="round"/>`;
+c+=`<g data-p="dekl"><text x="${CX+44}" y="${CY+22}" font-size="6.5" font-weight="700" text-anchor="middle" fill="${RED}" font-family="Barlow">W DECL</text><text x="${CX-44}" y="${CY+22}" font-size="6.5" font-weight="700" text-anchor="middle" fill="${RED}" font-family="Barlow">E DECL</text><rect x="${CX+30}" y="${CY+13}" width="28" height="12" fill="transparent"/><rect x="${CX-58}" y="${CY+13}" width="28" height="12" fill="transparent"/></g>`;
+c+=`<g id="arw"><path data-p="nordpfeil" d="M${CX-11} ${CY+28} V${CY-60} L${CX} ${CY-80} L${CX+11} ${CY-60} V${CY+28} Z" fill="rgba(212,42,32,.06)" stroke="${RED}" stroke-width="3" stroke-linejoin="round"/><g data-p="dekl"><line x1="${CX}" y1="${CY+28}" x2="${CX}" y2="${CY+97}" stroke="${RED}" stroke-width="1.1" stroke-dasharray="3 2"/><path d="M${CX-3} ${CY+90} L${CX} ${CY+99} L${CX+3} ${CY+90}Z" fill="${RED}"/></g>`;
 [-22,22].forEach(x=>c+=`<circle data-p="leucht" cx="${CX+x}" cy="${CY+30}" r="4" fill="#dff0b8" stroke="#9fb27a" stroke-width=".6"/>`);c+=`</g>`;
 s+=`<g id="cap">${c}</g>`;
 s+=`<g id="ndl" data-p="nadel"><path d="M${CX-5.5} ${CY} L${CX} ${CY-88} L${CX+5.5} ${CY}Z" fill="${RED}"/><line x1="${CX}" y1="${CY-34}" x2="${CX}" y2="${CY-70}" stroke="#eef6dc" stroke-width="2.2"/><path d="M${CX-5.5} ${CY} L${CX} ${CY+88} L${CX+5.5} ${CY}Z" fill="#2b2b2b"/><path d="M${CX-8} ${CY} L${CX} ${CY-92} L${CX+8} ${CY} L${CX} ${CY+92}Z" fill="transparent"/></g>`;
@@ -68,16 +68,15 @@ s+=`<g id="hs">${P.map(p=>`<g class="hs" data-h="${p.id}" id="h-${p.id}"><circle
 const sv=$('sv');sv.innerHTML=s;
 
 /* Positionen der Nummern */
-const fixed={platte:[82,872],pfeil:[244,772],romer:[296,800],index:[226,388],mittellinie:[216,170],visier:[230,46],lupe:[105,735],kapsel:pol(82,-128)};
+const fixed={platte:[82,872],pfeil:[244,772],romer:[296,800],index:[226,388],mittellinie:[216,170],visier:[230,46],lupe:[105,735],kapsel:pol(82,-128),leucht:[172,371]};
 function hpos(id){
   if(fixed[id])return fixed[id];
   if(id==='ring')return pol(131,-52);
   if(id==='nadel')return rot(0,-72,-S.H);
   if(id==='nordpfeil')return rot(...rot(0,-46,S.D).map((v,i)=>v-(i?CY:CX)),-S.B);
-  if(id==='leucht')return rot(...rot(-22,30,S.D).map((v,i)=>v-(i?CY:CX)),-S.B);
-  if(id==='linien')return rot(-58,52,-S.B);
+  if(id==='linien')return rot(-58,-30,-S.B);
   if(id==='klino')return rot(0,58,-S.B);
-  if(id==='dekl')return rot(...(()=>{const[x,y]=pol(92,22);return[x-CX,y-CY]})(),-S.B);
+  if(id==='dekl')return rot(44,40,-S.B);
 }
 
 /* ---------- Anzeige ---------- */
