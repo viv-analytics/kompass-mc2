@@ -22,6 +22,24 @@
   <p class="tagline">Karte und Kompass in der Schweiz, mit dem Suunto MC-2</p>
   <p id="sub">Modul 1 von 9: Aufbau. Tippe auf die Teile des Geräts, dreh Ring und Gerät, und prüf dein Wissen im Quiz. Danach jeden Schritt mit dem echten Kompass nachvollziehen.</p>
   <nav class="scroll" id="mods" aria-label="Module"></nav>
+  <div class="sheetbar"><button class="btn" id="sheetBtn" aria-expanded="false" aria-controls="sheetPanel">Kartenblatt wählen</button></div>
+    <div class="card sheetpanel" id="sheetPanel" hidden>
+      <div class="sphead"><h2>Dein Kartenblatt</h2><button class="btn" id="sheetClose" aria-label="Schliessen">✕</button></div>
+      <p class="note" style="margin:6px 0 0">Die Blattnummer steht auf der Landeskarte oben am Rand und auf dem Umschlag.</p>
+      <p class="note" style="margin:2px 0 0">Das gewählte Blatt gilt für alle Module mit Karte (2, 3, 5, 6, 7, 9).</p>
+      <div class="seg" role="radiogroup" aria-label="Massstab">
+        <label><input type="radio" name="sc" value="25"> 1:25 000</label>
+        <label><input type="radio" name="sc" value="50"> 1:50 000</label>
+      </div>
+      <form id="shForm" class="row" autocomplete="off">
+        <input id="shQ" type="search" placeholder="Blattnummer oder Name" aria-label="Blattnummer oder Name" style="flex:1 1 200px">
+        <button class="btn pri" type="submit">Suchen</button>
+        <button class="btn" type="button" id="shGeo">Blatt an meinem Standort</button>
+      </form>
+      <div id="shRes"></div>
+      <div id="shSel"></div>
+      <div id="shOff"></div>
+    </div>
 </header>
 
 <main class="band" id="m1">
@@ -136,7 +154,7 @@
       <svg id="ndl2" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-3.5 0 L0 -40 L3.5 0Z" fill="#d42a20"/><path d="M-3.5 0 L0 40 L3.5 0Z" fill="#2b2b2b"/><circle r="3.5" fill="#333" stroke="#b9a46a" stroke-width="1.2"/></svg>
       <div class="mapbadge" id="mbadge" hidden></div>
       <div class="mapattr">© <a href="https://www.swisstopo.admin.ch" target="_blank" rel="noopener">swisstopo</a></div>
-      <div id="mapEmpty"><div><b>Noch kein Kartenblatt gewählt</b><br>Gib rechts die Nummer oder den Namen deiner Landeskarte ein.</div></div>
+      <div id="mapEmpty"><div><b>Noch kein Kartenblatt gewählt</b><br>Wähle oben die Nummer oder den Namen deiner Landeskarte. Es gilt dann für alle Module.<br><button class="btn pri" type="button" data-open-sheet>Kartenblatt wählen</button></div></div>
     </div>
     <div class="mapbar" id="mbar2">
       <div class="ctl mrot"><label for="rM">Karte drehen <b id="oM"></b></label>
@@ -147,22 +165,6 @@
   </div>
 
   <section>
-    <div class="card">
-      <h2>Dein Kartenblatt</h2>
-      <p class="note" style="margin:6px 0 0">Die Blattnummer steht auf der Landeskarte oben am Rand und auf dem Umschlag.</p>
-      <div class="seg" role="radiogroup" aria-label="Massstab">
-        <label><input type="radio" name="sc" value="25"> 1:25 000</label>
-        <label><input type="radio" name="sc" value="50"> 1:50 000</label>
-      </div>
-      <form id="shForm" class="row" autocomplete="off">
-        <input id="shQ" type="search" placeholder="Blattnummer oder Name" aria-label="Blattnummer oder Name" style="flex:1 1 200px">
-        <button class="btn pri" type="submit">Suchen</button>
-        <button class="btn" type="button" id="shGeo">Blatt an meinem Standort</button>
-      </form>
-      <div id="shRes"></div>
-      <div id="shSel"></div>
-    </div>
-
     <div class="card" id="exCard" hidden>
       <h2>Karte einnorden</h2>
       <p style="margin:8px 0 0">Die Karte liegt verdreht vor dir. Du kannst sie jederzeit mit der Maus oder dem Finger verschieben und mit dem Mausrad zoomen. Der Kompass ist auf 0° gestellt und liegt parallel zu den Gitterlinien. Dreh die Karte samt Kompass, bis die Nadel im Nordpfeil liegt.</p>
@@ -211,7 +213,7 @@
       <div id="map3"></div>
       <svg id="sbar" aria-hidden="true"></svg>
       <div class="mapbadge" id="mbadge3" hidden></div>
-      <div id="mapEmpty3" class="mapEmpty"><div><b>Noch kein Kartenblatt gewählt</b><br>Wähle dein Blatt in <a href="#karte">Modul 2</a>. Es gilt dann für alle Module.</div></div>
+      <div id="mapEmpty3" class="mapEmpty"><div><b>Noch kein Kartenblatt gewählt</b><br>Es gilt dann für alle Module.<br><button class="btn pri" type="button" data-open-sheet>Kartenblatt wählen</button></div></div>
     </div>
     <div class="mapbar" id="mbar3">
       <div class="lgrp"><div class="zgrp"><button class="btn" id="d3Zout" aria-label="Verkleinern">−</button><button class="btn" id="d3Zin" aria-label="Vergrössern">+</button></div><button class="btn" id="d3Home">⌖ Blattmitte</button></div>
@@ -355,7 +357,7 @@
       <div id="map5"></div>
       <svg id="ov5" class="ov5" aria-hidden="true"></svg>
       <div class="mapbadge" id="mbadge5" hidden></div>
-      <div id="mapEmpty5" class="mapEmpty"><div><b>Noch kein Kartenblatt gewählt</b><br>Wähle dein Blatt in <a href="#karte">Modul 2</a>.</div></div>
+      <div id="mapEmpty5" class="mapEmpty"><div><b>Noch kein Kartenblatt gewählt</b><br>Es gilt dann für alle Module.<br><button class="btn pri" type="button" data-open-sheet>Kartenblatt wählen</button></div></div>
     </div>
     <div class="mapbar" id="mbar5" hidden>
       <div class="lgrp"><div class="zgrp"><button class="btn" id="n5Zout" aria-label="Verkleinern">−</button><button class="btn" id="n5Zin" aria-label="Vergrössern">+</button></div><button class="btn" id="n5Home">⌖ Blattmitte</button></div>
@@ -433,7 +435,7 @@
     <div class="mapbox" id="mapbox6" style="margin-top:16px">
       <div id="map6"></div>
       <div class="mapbadge" id="mbadge6" hidden></div>
-      <div id="mapEmpty6" class="mapEmpty"><div><b>Noch kein Kartenblatt gewählt</b><br>Wähle dein Blatt in <a href="#karte">Modul 2</a>.</div></div>
+      <div id="mapEmpty6" class="mapEmpty"><div><b>Noch kein Kartenblatt gewählt</b><br>Es gilt dann für alle Module.<br><button class="btn pri" type="button" data-open-sheet>Kartenblatt wählen</button></div></div>
     </div>
     <div class="mapbar" id="mbar6" hidden>
       <div class="lgrp"><div class="zgrp"><button class="btn" id="p6Zout" aria-label="Verkleinern">−</button><button class="btn" id="p6Zin" aria-label="Vergrössern">+</button></div><button class="btn" id="p6Home">⌖ Blattmitte</button></div>
@@ -492,7 +494,7 @@
     <div class="mapbox" id="mapbox7">
       <div id="map7"></div>
       <div class="mapbadge" id="mbadge7" hidden></div>
-      <div id="mapEmpty7" class="mapEmpty"><div><b>Noch kein Kartenblatt gewählt</b><br>Wähle dein Blatt in <a href="#karte">Modul 2</a>.</div></div>
+      <div id="mapEmpty7" class="mapEmpty"><div><b>Noch kein Kartenblatt gewählt</b><br>Es gilt dann für alle Module.<br><button class="btn pri" type="button" data-open-sheet>Kartenblatt wählen</button></div></div>
     </div>
     <div class="mapbar" id="mbar7" hidden>
       <div class="lgrp"><div class="zgrp"><button class="btn" id="r7Zout" aria-label="Verkleinern">−</button><button class="btn" id="r7Zin" aria-label="Vergrössern">+</button></div><button class="btn" id="r7Home">⌖ Blattmitte</button></div>
@@ -620,7 +622,7 @@
     <div class="mapbox" id="mapbox9" style="margin-top:16px">
       <div id="map9"></div>
       <div class="mapbadge" id="mbadge9" hidden></div>
-      <div id="mapEmpty9" class="mapEmpty"><div><b>Noch kein Kartenblatt gewählt</b><br>Wähle dein Blatt in <a href="#karte">Modul 2</a>.</div></div>
+      <div id="mapEmpty9" class="mapEmpty"><div><b>Noch kein Kartenblatt gewählt</b><br>Es gilt dann für alle Module.<br><button class="btn pri" type="button" data-open-sheet>Kartenblatt wählen</button></div></div>
     </div>
     <div class="mapbar" id="mbar9" hidden>
       <div class="lgrp"><div class="zgrp"><button class="btn" id="h9Zout" aria-label="Verkleinern">−</button><button class="btn" id="h9Zin" aria-label="Vergrössern">+</button></div><button class="btn" id="h9Home">⌖ Blattmitte</button></div>

@@ -108,3 +108,10 @@ a.chip{text-decoration:none}
 @media(max-width:900px){#m2,#m3,#m4,#m5,#m6,#m7,#m8,#m9{grid-template-columns:minmax(0,1fr)}#m2>div:first-child,#m3>div:first-child,#m4>div:first-child,#m5>div:first-child,#m6>div:first-child,#m7>div:first-child,#m8>div:first-child,#m9>div:first-child{position:static}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.fig{position:static}.fig svg{max-height:none}}
 @media(prefers-reduced-motion:no-preference){#cap,#ndl,#arw{transition:transform .35s cubic-bezier(.3,.8,.3,1)}}
+/* Globale Blattwahl */
+.sheetbar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+#sheetBtn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheetpanel{margin:10px 0 0;max-width:640px}
+.sphead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sphead h2{margin:0}
+.mapEmpty .btn,#mapEmpty .btn{margin-top:12px}

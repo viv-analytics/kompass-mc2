@@ -26,12 +26,12 @@ function shGeo(){
     }catch(e){$('shRes').innerHTML='<p class="warn">swisstopo ist gerade nicht erreichbar.</p>'}
   },err=>{$('shRes').innerHTML=`<p class="warn">${geoErr(err)}</p>`},{enableHighAccuracy:true,timeout:20000});
 }
-function shPick(x){SH.sel={scale:SH.scale,nr:x.nr,name:x.name,bbox:x.bbox,year:x.year};try{localStorage.setItem('mc2-sheet',JSON.stringify(SH.sel))}catch(e){}$('shRes').innerHTML='';m2Setup()}
+function shPick(x){SH.sel={scale:SH.scale,nr:x.nr,name:x.name,bbox:x.bbox,year:x.year};try{localStorage.setItem('mc2-sheet',JSON.stringify(SH.sel))}catch(e){}$('shRes').innerHTML='';sheetChanged();sheetOpen(false)}
 function shRender(){
   document.querySelectorAll('input[name=sc]').forEach(r=>r.checked=+r.value===SH.scale);
   const s=SH.sel;$('exCard').hidden=!s;$('mbar2').hidden=!s;$('mapEmpty').hidden=!!s;$('mbadge').hidden=!s;
   $('shSel').innerHTML=s?`<div class="shsel"><b>LK${s.scale} Blatt ${esc(s.nr)} ${esc(s.name)}</b><br><span class="note">E ${kmx(s.bbox[0])}–${kmx(s.bbox[2])} km · N ${kmx(s.bbox[1])}–${kmx(s.bbox[3])} km${s.year?` · neueste Ausgabe bei swisstopo: ${s.year}`:''}</span><div class="row"><button class="btn" id="shClr">Anderes Blatt</button></div></div>`:'';
-  if(s)$('shClr').addEventListener('click',()=>{SH.sel=null;try{localStorage.removeItem('mc2-sheet')}catch(e){}shRender();$('shQ').focus()});
+  if(s)$('shClr').addEventListener('click',()=>{SH.sel=null;try{localStorage.removeItem('mc2-sheet')}catch(e){}sheetChanged();$('shQ').focus()});
 }
 const sden=()=>SH.sel?SH.sel.scale*1000:25000;
 const mfmt=m=>m>=1000?(m/1000).toFixed(2).replace(/\.?0+$/,'')+' km':Math.round(m)+' m';
@@ -39,6 +39,15 @@ const cmfmt=m=>(m/(sden()/100)).toFixed(1)+' cm';
 document.querySelectorAll('input[name=sc]').forEach(r=>r.addEventListener('change',()=>{SH.scale=+r.value;$('shRes').innerHTML='';if(SH.sel&&SH.sel.scale!==SH.scale){SH.sel=null;try{localStorage.removeItem('mc2-sheet')}catch(e){}shRender()}}));
 $('shForm').addEventListener('submit',e=>{e.preventDefault();shSearch($('shQ').value)});
 $('shGeo').addEventListener('click',shGeo);
+/* Globale Blattwahl im Kopf: Knopf, Panel, Overlays */
+function sheetUI(){const s=SH.sel,b=$('sheetBtn');b.innerHTML=s?`Kartenblatt: <b>LK${s.scale} ${esc(s.nr)} ${esc(s.name)}</b>`:'Kartenblatt wählen';b.classList.toggle('pri',!s)}
+function sheetOpen(o){const p=$('sheetPanel');p.hidden=!o;$('sheetBtn').setAttribute('aria-expanded',String(o));if(o){shRender();setTimeout(()=>(SH.scale?$('shQ'):p.querySelector('input[name=sc]')).focus(),0)}}
+function sheetChanged(){shRender();sheetUI();if(typeof route==='function')route();if(typeof offUI==='function')offUI()}
+$('sheetBtn').addEventListener('click',()=>sheetOpen($('sheetPanel').hidden));
+$('sheetClose').addEventListener('click',()=>{sheetOpen(false);$('sheetBtn').focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheetPanel').hidden){sheetOpen(false);$('sheetBtn').focus()}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-open-sheet]')){sheetOpen(true);$('sheetPanel').scrollIntoView({block:'nearest'})}});
+sheetUI();
 
 /* Gemeinsamer Kartenaufbau für die Module 3, 5, 6, 7 und 9 */
 const sheetCenter=s=>wgs((s.bbox[0]+s.bbox[2])/2,(s.bbox[1]+s.bbox[3])/2);

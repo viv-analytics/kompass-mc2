@@ -109,10 +109,22 @@ def test_alle_module_ohne_fehler_und_ohne_ueberlauf(page):
 
 def test_kartenblatt_suche(page):
     choose_sheet(page)
-    assert "1072" in page.inner_text("#shSel")
+    assert "1072" in page.inner_text("#sheetBtn")
+    assert page.locator("#sheetPanel").is_hidden(), "Panel schliesst nach Wahl"
     page.reload()
     page.wait_for_timeout(400)
-    assert "1072" in page.inner_text("#shSel"), "Blattwahl wird gespeichert"
+    assert "1072" in page.inner_text("#sheetBtn"), "Blattwahl wird gespeichert"
+    for k in ["distanz", "navigieren", "anpeilen", "standort", "hangneigung"]:
+        go(page, k)
+        assert page.locator(f"#m{ {'distanz':3,'navigieren':5,'anpeilen':6,'standort':7,'hangneigung':9}[k]} .mapEmpty").is_hidden()
+    # Overlay-Knopf öffnet das Panel
+    page.evaluate("localStorage.clear()")
+    page.reload()
+    go(page, "distanz")
+    page.click("#mapEmpty3 [data-open-sheet]")
+    assert page.locator("#sheetPanel").is_visible()
+    page.keyboard.press("Escape")
+    assert page.locator("#sheetPanel").is_hidden()
 
 
 def test_modul1_quiz_und_teile(page):

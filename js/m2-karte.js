@@ -3,7 +3,7 @@ const M={map:null,theta:0,tiles:null,grid:null,frame:null,mer:null,pan:false};
 let m2Live=null;
 function curConv(){if(!M.map)return 0;const c=M.map.getCenter();return convAt([c.lat,c.lng])}
 function m2Setup(){
-  shRender();const s=SH.sel;if(!s)return;
+  shRender();const s=SH.sel;if(!s)return;M.key=s.scale+'-'+s.nr;
   if(!LF){$('mMsg').textContent='Die Kartenbibliothek konnte nicht geladen werden (offline?).';return}
   if(!M.map){M.map=LF.map('lmap',{zoomControl:false,dragging:false,scrollWheelZoom:'center',wheelPxPerZoomLevel:90,touchZoom:'center',doubleClickZoom:false,boxZoom:false,keyboard:false,attributionControl:false});M.map.on('moveend zoomend',()=>{m2Mer();m2Draw()});m2Drag()}
   [M.tiles,M.grid,M.frame].forEach(l=>l&&l.remove());
@@ -59,4 +59,4 @@ $('tGrid').addEventListener('change',e=>{if(M.grid&&M.map)e.target.checked?M.gri
 $('tMer').addEventListener('change',e=>{if(M.mer&&M.map)e.target.checked?M.mer.addTo(M.map):M.mer.remove()});
 $('tCmp').addEventListener('change',m2Draw);
 $('tLive').addEventListener('change',()=>{$('mMsg').textContent=$('tLive').checked&&!SENS.got?'Zuerst in Modul 1 › Live mit iPhone die Sensoren aktivieren.':'';m2Live();m2Draw()});
-function m2Init(){shRender();if(SH.sel&&!M.map)m2Setup()}
+function m2Init(){shRender();const s=SH.sel;if(s&&(!M.map||M.key!==s.scale+'-'+s.nr))m2Setup()}
