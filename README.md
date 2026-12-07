@@ -130,7 +130,7 @@ Karten-cm × Massstabszahl / 100 = Meter im Gelände. Bei 1:25 000 entspricht 1 
 
 ![Architektur: Gerät und Dienste im Netz (swisstopo, BRouter, GitHub Pages) liefern an die Web-App im Browser; Service Worker und Cache Storage halten App und Karten offline, die Module speichern im localStorage](docs/architektur.drawio.svg)
 
-Quelle ist `docs/architektur.drawio` (natives draw.io, gebaut mit dem Skill drawio-design). `docs/architektur.drawio.svg` ist der Export mit eingebetteten Schriften und eingebettetem Modell: GitHub zeigt ihn als Bild, draw.io öffnet ihn ebenfalls zum Bearbeiten.
+Nordwärts läuft vollständig im Browser: Die Module holen Karten und Daten direkt bei swisstopo und BRouter, ein Service Worker hält App und Kartenblätter offline bereit. Es gibt kein eigenes Backend; GitHub Pages liefert nur die Dateien aus.
 
 | Datei | Zweck |
 |---|---|
