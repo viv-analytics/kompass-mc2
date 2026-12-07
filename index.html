@@ -75,9 +75,9 @@ table.stack{table-layout:fixed}.stack th,.stack td{white-space:normal;overflow-w
 .warn{color:var(--acc);font-weight:500}
 .lvl{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--line) 0 33.3%,#f0c419 33.3% 38.9%,#e8862a 38.9% 44.4%,#d42a20 44.4% 50%,#7b2c8f 50% 100%);position:relative;margin-top:10px}
 .lvl i{position:absolute;top:-5px;width:3px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
-#m2,#m3,#m4,#m5,#m6{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);max-width:1240px;margin:0 auto;padding-top:0}
+#m2,#m3,#m4,#m5,#m6,#m7{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);max-width:1240px;margin:0 auto;padding-top:0}
 main[hidden],#m2[hidden]{display:none!important}
-#m2>div:first-child,#m3>div:first-child,#m4>div:first-child,#m5>div:first-child,#m6>div:first-child{position:sticky;top:12px;align-self:start}
+#m2>div:first-child,#m3>div:first-child,#m4>div:first-child,#m5>div:first-child,#m6>div:first-child,#m7>div:first-child{position:sticky;top:12px;align-self:start}
 .mapbox{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#e9ede4}
 #mapRot{position:absolute;left:-20.72%;top:-20.72%;width:141.43%;height:141.43%;transform-origin:50% 50%}
 #lmap{position:absolute;inset:0;background:#e9ede4}
@@ -104,7 +104,10 @@ main[hidden],#m2[hidden]{display:none!important}
 .mapbar .ctl{flex:1 1 100%;margin:0}.zgrp{display:flex;gap:0}.zgrp .btn{min-width:48px;font-size:20px;line-height:1;padding:0}.zgrp .btn:first-child{border-radius:8px 0 0 8px}.zgrp .btn:last-child{border-radius:0 8px 8px 0;border-left:0}
 .rgrp{display:flex;gap:8px;flex-wrap:wrap}
 .mapbar[hidden],.rgrp[hidden]{display:none}
-#m4[hidden],#m5[hidden],#m6[hidden]{display:none}#map6{position:absolute;inset:0;background:#e9ede4}#m6 #mapbox6{aspect-ratio:4/3}
+#m4[hidden],#m5[hidden],#m6[hidden],#m7[hidden]{display:none}#map7{position:absolute;inset:0;background:#e9ede4}
+.r7row{display:grid;grid-template-columns:30px minmax(0,1fr) 92px auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.r7row input{font:16px Barlow,sans-serif;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+.r7row .note{display:block}
+@media(max-width:600px){.r7row{grid-template-columns:26px minmax(0,1fr) 76px auto;gap:6px}.r7row .btn{padding:0 10px}}#r7UBtns[hidden]{display:none}#map6{position:absolute;inset:0;background:#e9ede4}#m6 #mapbox6{aspect-ratio:4/3}
 .n6row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center;margin-top:10px}.n6row svg{width:130px;height:auto}
 @media(max-width:600px){.n6row{grid-template-columns:minmax(0,1fr)}.n6row svg{width:150px;margin:0 auto}}#map5{position:absolute;inset:0;background:#e9ede4}
 .ov5{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:650}
@@ -114,7 +117,7 @@ ol.steps{padding-left:22px;margin:10px 0 0}ol.steps>li{margin:0 0 14px}ol.steps>
 .hl4 td{font-weight:600;color:var(--ink)}
 .tg{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;margin-right:10px}.tg input{width:20px;height:20px;accent-color:var(--acc)}
 a.chip{text-decoration:none}
-@media(max-width:900px){#m2,#m3,#m4,#m5,#m6{grid-template-columns:minmax(0,1fr)}#m2>div:first-child,#m3>div:first-child,#m4>div:first-child,#m5>div:first-child,#m6>div:first-child{position:static}}
+@media(max-width:900px){#m2,#m3,#m4,#m5,#m6,#m7{grid-template-columns:minmax(0,1fr)}#m2>div:first-child,#m3>div:first-child,#m4>div:first-child,#m5>div:first-child,#m6>div:first-child,#m7>div:first-child{position:static}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.fig{position:static}.fig svg{max-height:none}}
 @media(prefers-reduced-motion:no-preference){#cap,#ndl,#arw{transition:transform .35s cubic-bezier(.3,.8,.3,1)}}
 </style>
@@ -590,6 +593,60 @@ a.chip{text-decoration:none}
   </section>
 </main>
 
+<main class="band" id="m7" hidden>
+  <div>
+    <div class="mapbox" id="mapbox7">
+      <div id="map7"></div>
+      <div class="mapbadge" id="mbadge7" hidden></div>
+      <div id="mapEmpty7" class="mapEmpty"><div><b>Noch kein Kartenblatt gewählt</b><br>Wähle dein Blatt in <a href="#karte">Modul 2</a>.</div></div>
+    </div>
+    <div class="mapbar" id="mbar7" hidden>
+      <div class="lgrp"><div class="zgrp"><button class="btn" id="r7Zout" aria-label="Verkleinern">−</button><button class="btn" id="r7Zin" aria-label="Vergrössern">+</button></div><button class="btn" id="r7Home">⌖ Blattmitte</button></div>
+      <div class="rgrp"><button class="btn" id="r7Clr">Neu beginnen</button></div>
+    </div>
+    <p class="note" style="margin:10px 0 0" id="r7Hint">Kartendaten © swisstopo.</p>
+  </div>
+
+  <section>
+    <div class="card">
+      <div class="tabs" role="group" aria-label="Modus" style="margin-bottom:10px">
+        <button id="r7TabU" aria-pressed="true">Übung</button>
+        <button id="r7TabF" aria-pressed="false">Eigene Peilungen im Gelände</button>
+      </div>
+      <h2 id="r7Title">Wo stehe ich?</h2>
+      <p style="margin:6px 0 0" id="r7Intro"></p>
+      <div class="seg" role="radiogroup" aria-label="Deklinationskorrektur am MC-2">
+        <label><input type="radio" name="r7d" value="set" checked> Korrektur eingestellt <span id="r7Dv"></span></label>
+        <label><input type="radio" name="r7d" value="zero"> Korrektur 0°</label>
+      </div>
+      <div id="r7List"></div>
+      <div class="row" id="r7UBtns"><button class="btn pri" id="r7New">Neue Übung</button><button class="btn" id="r7Reveal">Auflösen</button></div>
+      <div id="r7Out" aria-live="polite"></div>
+    </div>
+
+    <div class="card">
+      <h3>So funktioniert der Rückwärtseinschnitt</h3>
+      <ol class="field">
+        <li>Suche zwei oder drei markante Punkte, die du im Gelände siehst <b>und</b> auf der Karte findest. Ideal: Richtungen etwa 60–120° auseinander.</li>
+        <li>Peile jeden Punkt an (Modul 6) und lies den Wert am Index ab.</li>
+        <li>Auf der Karte: Ring nicht verstellen, Kompass mit der Längskante durch den Punkt legen, Marschrichtungspfeil zum Punkt, ganzen Kompass drehen, bis die Nordlinien parallel zu den Gitterlinien sind. Linie entlang der Kante ziehen.</li>
+        <li>Wo sich die Linien schneiden, stehst du. Bei drei Linien entsteht meist ein kleines <b>Fehlerdreieck</b>: du stehst darin.</li>
+      </ol>
+      <p class="note">Rechnest du lieber: Die Linie vom Punkt zu dir hat die Gegenrichtung, also Peilwert ± 180°. Ein grosses Fehlerdreieck heisst: eine Peilung neu machen, oder die Punkte liegen zu nah in derselben Richtung.</p>
+    </div>
+
+    <div class="card">
+      <h3>Feldübung</h3>
+      <ol class="field">
+        <li>Wechsle oben zu «Eigene Peilungen im Gelände».</li>
+        <li>Tippe auf der Karte die Punkte an, die du siehst, und trage deine Peilwerte ein.</li>
+        <li>Lies die Koordinaten deines geschätzten Standorts ab und vergleiche mit «GPS-Kontrolle».</li>
+        <li>Unter 100 m Abweichung auf 1–2 km ist ein gutes Ergebnis.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
 <script>
 {
 const CX=200,CY=540,RED='#d42a20',INK='#1b1b1b';
@@ -733,7 +790,7 @@ document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>
 $('newTask').addEventListener('click',()=>{S.T=5*(2+Math.floor(Math.random()*68));draw()});
 $('tEx').addEventListener('click',()=>setMode('ex'));$('tLv').addEventListener('click',()=>setMode('lv'));$('tQz').addEventListener('click',()=>setMode('qz'));
 $('qGo').addEventListener('click',qStart);
-const LINKS={0:'aufbau',1:'karte',2:'distanz',3:'deklination',4:'navigieren',5:'anpeilen'};
+const LINKS={0:'aufbau',1:'karte',2:'distanz',3:'deklination',4:'navigieren',5:'anpeilen',6:'standort'};
 $('mods').innerHTML=MODS.map((m,i)=>LINKS[i]!==undefined?`<a class="chip" href="#${LINKS[i]}" data-mod="${LINKS[i]}">${i+1} ${m}</a>`:`<span class="chip">${i+1} ${m}<small>folgt</small></span>`).join('');
 /* ---------- Live-Sensoren ---------- */
 const L={got:false,hx:0,hy:0,n:0,acc:null,beta:null,gamma:null,samples:null,raf:0,held:null,geo:null,cmp:[]};
@@ -1346,16 +1403,119 @@ $('p6Zin').addEventListener('click',()=>P6.map&&P6.map.setZoom(Math.min(18,P6.ma
 $('p6Zout').addEventListener('click',()=>P6.map&&P6.map.setZoom(Math.max(11,P6.map.getZoom()-1)));
 $('p6Home').addEventListener('click',()=>{const s=SH.sel;if(!P6.map||!s)return;const b=s.bbox;P6.map.setView(wgs((b[0]+b[2])/2,(b[1]+b[3])/2),s.scale===25?14:13)});
 $('p6Gps').addEventListener('click',()=>{if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{const q=lv95(p.coords.latitude,p.coords.longitude);p6SetP(q);if(P6.map)P6.map.setView(wgs(...q),15)},e=>{$('s61n').textContent=geoErr(e)},{enableHighAccuracy:true,timeout:20000})});
+/* ---------- Modul 7: Standort bestimmen (Rückwärtseinschnitt) ---------- */
+const R7={map:null,key:null,layers:[],mode:'u',S:null,lm:[],ov:[],guess:null,revealed:false};
+const R7N=['Kirchturm','Sendemast','Gipfelkreuz'];
+function r7D(){const V=d4Vals();const gm=V?V.gm:0,set=Math.round(gm*2)/2;return{gm,set,D:(document.querySelector('input[name=r7d]:checked')||{}).value==='zero'?0:set}}
+function r7Setup(){
+  const s=SH.sel;$('mapEmpty7').hidden=!!s;$('mbadge7').hidden=!s;$('mbar7').hidden=!s;if(!s||!LF){r7UI();return}
+  const key=s.scale+'-'+s.nr;
+  if(!R7.map){R7.map=LF.map('map7',{zoomControl:false,attributionControl:false,scrollWheelZoom:true,wheelPxPerZoomLevel:90,boxZoom:false,doubleClickZoom:false});R7.map.on('click',r7Click)}
+  if(R7.key!==key){R7.key=key;R7.layers.forEach(l=>l.remove());R7.layers=[];
+    const[x0,y0,x1,y1]=s.bbox;R7.map.setView(wgs((x0+x1)/2,(y0+y1)/2),s.scale===25?14:13,{animate:false});
+    R7.layers.push(LF.tileLayer(`https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe-pk${s.scale}.noscale/default/current/3857/{z}/{x}/{y}.jpeg`,{maxZoom:18,minZoom:11}).addTo(R7.map));
+    const g=[];for(let E=Math.ceil(x0/1000)*1000;E<=x1;E+=1000){const a=[];for(let N=y0;N<=y1;N+=500)a.push(wgs(E,Math.min(N,y1)));g.push(LF.polyline(a,{color:'#1f5fbf',weight:1.2,opacity:.8,interactive:false}))}
+    for(let N=Math.ceil(y0/1000)*1000;N<=y1;N+=1000){const a=[];for(let E=x0;E<=x1;E+=500)a.push(wgs(Math.min(E,x1),N));g.push(LF.polyline(a,{color:'#1f5fbf',weight:1.2,opacity:.8,interactive:false}))}
+    R7.layers.push(LF.layerGroup(g).addTo(R7.map));$('mbadge7').textContent=`LK${s.scale} ${s.nr} ${s.name}`;r7Clear()}
+  setTimeout(()=>{R7.map.invalidateSize();r7Draw()},50);
+}
+function r7Clear(){R7.S=null;R7.lm=[];R7.guess=null;R7.revealed=false;$('r7Out').innerHTML='';r7Draw();r7UI()}
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+function r7New(){
+  if(!R7.map||!SH.sel)return;r7Clear();const b=SH.sel.bbox,bb=R7.map.getBounds(),sw=lv95(bb.getSouth(),bb.getWest()),ne=lv95(bb.getNorth(),bb.getEast());
+  const x0=Math.max(b[0],sw[0]),x1=Math.min(b[2],ne[0]),y0=Math.max(b[1],sw[1]),y1=Math.min(b[3],ne[1]);
+  const{D,gm}=r7D();
+  for(let k=0;k<200;k++){
+    const S=[x0+(x1-x0)*(.3+.4*Math.random()),y0+(y1-y0)*(.3+.4*Math.random())],a0=Math.random()*360,lm=[];
+    [0,1,2].forEach(i=>{const a=(a0+i*(55+Math.random()*15))%360,r=700+Math.random()*1800;lm.push({p:[S[0]+r*Math.sin(a*Math.PI/180),S[1]+r*Math.cos(a*Math.PI/180)],az:a})});
+    if(lm.every(l=>l.p[0]>b[0]&&l.p[0]<b[2]&&l.p[1]>b[1]&&l.p[1]<b[3])){
+      R7.S=S;R7.lm=lm.map((l,i)=>({...l,name:R7N[i],read:Math.round(((l.az-(D===0?gm:0)+0.8*gauss())%360+360)%360),inp:'',line:null}));break}
+  }
+  if(!R7.S){$('r7Out').innerHTML='<p class="warn">Zu wenig Platz im Ausschnitt. Verkleinere die Karte.</p>';return}
+  R7.map.fitBounds(LF.latLngBounds(R7.lm.map(l=>wgs(...l.p)).concat([wgs(...R7.S)])).pad(.25));r7Draw();r7UI();
+}
+function r7Click(e){
+  const p=lv95(e.latlng.lat,e.latlng.lng);
+  if(R7.mode==='f'){if(R7.lm.length>=3){$('r7Out').innerHTML='<p class="note">Höchstens drei Punkte. «Neu beginnen» zum Zurücksetzen.</p>';return}
+    R7.lm.push({p,name:`Punkt ${R7.lm.length+1}`,read:null,inp:'',line:null});r7UI();r7Draw();return}
+  if(!R7.S||R7.revealed)return;
+  if(R7.lm.filter(l=>l.line!=null).length<2){$('r7Out').innerHTML='<p class="note">Zeichne zuerst mindestens zwei Linien.</p>';return}
+  R7.guess=p;r7Draw();$('r7Out').innerHTML='<p class="note">Dein Standort ist markiert. «Auflösen» zeigt, wo du wirklich stehst.</p>';
+}
+function r7UI(){
+  const f=R7.mode==='f',{set}=r7D();$('r7Dv').textContent=`(≈ ${Math.abs(set).toFixed(1)}° ${set>=0?'E':'W'})`;
+  $('r7TabU').setAttribute('aria-pressed',!f);$('r7TabF').setAttribute('aria-pressed',f);$('r7UBtns').hidden=f;
+  $('r7Title').textContent=f?'Eigene Peilungen auswerten':'Wo stehe ich?';
+  $('r7Intro').innerHTML=f?'Tippe auf der Karte bis zu drei Punkte an, die du im Gelände siehst, und trage deinen Peilwert vom MC-2 ein.':'Du stehst irgendwo auf der Karte. Du siehst drei markante Punkte und hast sie mit dem MC-2 angepeilt. Übertrage jede Peilung als Linie durch den Punkt. Tippe dann auf der Karte an, wo du stehst.';
+  $('r7Hint').textContent=f?'Tippe Punkte an, die du siehst. Kartendaten © swisstopo.':'Nach zwei oder drei Linien: auf der Karte antippen, wo du stehst. Kartendaten © swisstopo.';
+  $('r7List').innerHTML=R7.lm.map((l,i)=>`<div class="r7row"><span class="ptlab ab" style="position:static;display:grid">${i+1}</span>
+    <span><b>${esc(l.name)}</b>${f?'':`<span class="note">Am Index abgelesen: ${l.read}°</span>`}</span>
+    <input type="number" min="0" max="360" step="1" inputmode="numeric" data-r7="${i}" value="${esc(l.inp)}" placeholder="${f?'Peilwert':'Karte °'}" aria-label="${f?'Peilwert':'Richtung auf der Karte'} für ${esc(l.name)}">
+    <button class="btn" data-r7b="${i}">Linie</button></div>`).join('')+(R7.lm.length?'':`<p class="note" style="margin:10px 0 0">${f?'Noch keine Punkte. Tippe auf der Karte.':'Starte mit «Neue Übung».'}</p>`)+(f&&R7.lm.length?'<div class="row"><button class="btn" id="r7Gps">GPS-Kontrolle</button></div>':'');
+  $('r7List').querySelectorAll('[data-r7]').forEach(inp=>{inp.addEventListener('input',()=>{R7.lm[+inp.dataset.r7].inp=inp.value});inp.addEventListener('keydown',e=>{if(e.key==='Enter')r7Line(+inp.dataset.r7)})});
+  $('r7List').querySelectorAll('[data-r7b]').forEach(b=>b.addEventListener('click',()=>r7Line(+b.dataset.r7b)));
+  if($('r7Gps'))$('r7Gps').addEventListener('click',r7Gps);
+}
+function r7Line(i){
+  const l=R7.lm[i],v=+l.inp;if(l.inp===''||!(v>=0&&v<=360)){$('r7Out').innerHTML='<p class="warn">Richtung in Grad eingeben.</p>';return}
+  const{D,gm}=r7D();
+  l.line=R7.mode==='f'?((v+(D===0?gm:0))%360+360)%360:v;
+  if(R7.mode==='u'){const want=((l.read+(D===0?gm:0))%360+360)%360,e=norm(v-want);let h='';
+    if(Math.abs(e)>2){if(Math.abs(norm(v-l.read))<=1&&D===0)h=`Linie ${i+1}: Ohne Korrektur am Kompass musst du ${gm>=0?'+':'−'}${Math.abs(gm).toFixed(1)}° addieren.`;
+      else if(Math.abs(Math.abs(e)-180)<=3)h=`Linie ${i+1}: Gib die Richtung <b>zum</b> Punkt ein; die App zieht die Linie selbst durch den Punkt zu dir zurück.`;
+      else h=`Linie ${i+1}: ${Math.abs(e).toFixed(0)}° neben der Kartenrichtung zum Punkt.`}
+    $('r7Out').innerHTML=h?`<p class="warn">${h}</p>`:''}
+  r7Draw();
+}
+function xLines(a,az1,b,az2){const d1=[Math.sin(az1*Math.PI/180),Math.cos(az1*Math.PI/180)],d2=[Math.sin(az2*Math.PI/180),Math.cos(az2*Math.PI/180)],den=d1[0]*d2[1]-d1[1]*d2[0];if(Math.abs(den)<.05)return null;const t=((b[0]-a[0])*d2[1]-(b[1]-a[1])*d2[0])/den;return[a[0]+t*d1[0],a[1]+t*d1[1]]}
+function r7Est(){
+  const L2=R7.lm.filter(l=>l.line!=null);if(L2.length<2)return null;const X=[];
+  for(let i=0;i<L2.length;i++)for(let j=i+1;j<L2.length;j++){const x=xLines(L2[i].p,L2[i].line,L2[j].p,L2[j].line);if(x)X.push(x)}
+  if(!X.length)return null;const c=[X.reduce((a,p)=>a+p[0],0)/X.length,X.reduce((a,p)=>a+p[1],0)/X.length];
+  let size=0;for(let i=0;i<X.length;i++)for(let j=i+1;j<X.length;j++)size=Math.max(size,Math.hypot(X[i][0]-X[j][0],X[i][1]-X[j][1]));
+  return{X,c,size};
+}
+function r7Draw(){
+  if(!R7.map)return;R7.ov.forEach(o=>o.remove());R7.ov=[];const add=x=>{R7.ov.push(x.addTo(R7.map))};
+  R7.lm.forEach((l,i)=>{if(l.line!=null){const back=(l.line+180)%360,L0=6000,A=[l.p[0]+L0*Math.sin(back*Math.PI/180),l.p[1]+L0*Math.cos(back*Math.PI/180)],B=[l.p[0]+600*Math.sin(l.line*Math.PI/180),l.p[1]+600*Math.cos(l.line*Math.PI/180)];
+      add(LF.polyline([wgs(...B),wgs(...A)],{color:'#0b3d0b',weight:6,opacity:.8,interactive:false}));add(LF.polyline([wgs(...B),wgs(...A)],{color:'#39ff14',weight:3.5,interactive:false}))}
+    add(LF.marker(wgs(...l.p),{icon:LF.divIcon({className:'ptlab ab',html:String(i+1),iconSize:[22,22]}),interactive:false}))});
+  const E=r7Est();
+  if(E&&E.X.length===3)add(LF.polygon(E.X.map(p=>wgs(...p)),{color:'#d42a20',weight:1.5,fillColor:'#d42a20',fillOpacity:.25,interactive:false}));
+  if(E&&R7.mode==='f'){add(LF.circleMarker(wgs(...E.c),{radius:6,color:'#111',weight:2,fillColor:'#fff',fillOpacity:1,interactive:false}));
+    $('r7Out').innerHTML=`<div class="stat" style="margin-top:10px"><span class="big" style="font-size:24px">E ${fmt(E.c[0])}<br>N ${fmt(E.c[1])}</span><span>Geschätzter Standort${E.X.length===3?`, Fehlerdreieck ${Math.round(E.size)} m`:''}.</span></div>`}
+  if(R7.guess)add(LF.marker(wgs(...R7.guess),{icon:LF.divIcon({className:'ptlab',html:'?',iconSize:[22,22]}),interactive:false}));
+  if(R7.revealed&&R7.S)add(LF.marker(wgs(...R7.S),{icon:LF.divIcon({className:'ptlab ab',html:'S',iconSize:[22,22]}),interactive:false}));
+}
+function r7Reveal(){
+  if(!R7.S)return;R7.revealed=true;r7Draw();const E=r7Est();const out=[];
+  if(R7.guess){const d=Math.hypot(R7.guess[0]-R7.S[0],R7.guess[1]-R7.S[1]);out.push(`<div class="stat ${d<=100?'good':''}" style="margin-top:10px"><span class="big">${Math.round(d)} m</span><span>${d<=100?'Sehr gut getroffen.':d<=250?'Brauchbar.':'Daneben. Prüfe die Linien.'} Dein Tipp ist «?», der wahre Standort «S».</span></div>`)}
+  if(E)out.push(`<p class="note">Schnittpunkt der Linien: ${Math.round(Math.hypot(E.c[0]-R7.S[0],E.c[1]-R7.S[1]))} m vom wahren Standort${E.X.length===3?`; Fehlerdreieck ${Math.round(E.size)} m gross. Die Peilwerte enthalten absichtlich kleine Ablesefehler wie im Gelände`:''}.</p>`);
+  out.push(`<p class="note">Richtige Kartenrichtungen: ${R7.lm.map((l,i)=>`${i+1}: ${l.az.toFixed(0)}°`).join(' · ')}.</p>`);
+  $('r7Out').innerHTML=out.join('');
+}
+function r7Gps(){if(!navigator.geolocation)return;$('r7Out').insertAdjacentHTML('beforeend','<p class="note" id="r7g">Suche GPS …</p>');
+  navigator.geolocation.getCurrentPosition(p=>{const g=lv95(p.coords.latitude,p.coords.longitude),E=r7Est();
+    R7.ov.push(LF.marker(wgs(...g),{icon:LF.divIcon({className:'ptlab',html:'G',iconSize:[22,22]}),interactive:false}).addTo(R7.map));
+    const t=E?`GPS (±${Math.round(p.coords.accuracy)} m): ${Math.round(Math.hypot(E.c[0]-g[0],E.c[1]-g[1]))} m von deinem Schnittpunkt entfernt.`:`GPS (±${Math.round(p.coords.accuracy)} m) markiert mit «G».`;
+    const el=$('r7g');if(el)el.textContent=t},e=>{const el=$('r7g');if(el)el.textContent=geoErr(e)},{enableHighAccuracy:true,timeout:20000,maximumAge:0})}
+$('r7TabU').addEventListener('click',()=>{R7.mode='u';r7Clear()});$('r7TabF').addEventListener('click',()=>{R7.mode='f';r7Clear()});
+$('r7New').addEventListener('click',r7New);$('r7Reveal').addEventListener('click',r7Reveal);$('r7Clr').addEventListener('click',r7Clear);
+document.querySelectorAll('input[name=r7d]').forEach(r=>r.addEventListener('change',()=>{if(R7.mode==='u'&&R7.S)r7New();else{R7.lm.forEach(l=>{if(l.inp!=='')r7Line(R7.lm.indexOf(l))});r7UI()}}));
+$('r7Zin').addEventListener('click',()=>R7.map&&R7.map.setZoom(Math.min(18,R7.map.getZoom()+1)));
+$('r7Zout').addEventListener('click',()=>R7.map&&R7.map.setZoom(Math.max(11,R7.map.getZoom()-1)));
+$('r7Home').addEventListener('click',()=>{const s=SH.sel;if(!R7.map||!s)return;const b=s.bbox;R7.map.setView(wgs((b[0]+b[2])/2,(b[1]+b[3])/2),s.scale===25?14:13)});
 /* ---------- Navigation ---------- */
-const SUBS={aufbau:'Modul 1 von 9: Aufbau. Tippe auf die Teile des Geräts, dreh Ring und Gerät, und prüf dein Wissen im Quiz. Danach jeden Schritt mit dem echten Kompass nachvollziehen.',karte:'Modul 2 von 9: Orientierung auf der Karte. Wähle dein Kartenblatt, norde es mit dem Kompass ein und lerne die drei Nordrichtungen kennen.',anpeilen:'Modul 6 von 9: Anpeilen. Visiere mit Spiegel und Kimme ein Ziel an, lies die Richtung ab und finde das Ziel auf deiner Karte.',navigieren:'Modul 5 von 9: Navigieren. Bestimme auf deinem Kartenblatt die Marschrichtung zu einem Ziel und übertrage sie mit dem MC-2 ins Gelände.',deklination:'Modul 4 von 9: Deklination. Warum die Nadel nicht genau zum Kartenrand zeigt, wie gross die Abweichung an deinem Ort ist und wie du sie am MC-2 einstellst.',distanz:'Modul 3 von 9: Distanz messen. Miss Strecken auf deinem Kartenblatt, schätze Distanzen, berechne Gehzeiten und bestimme deinen Schrittmassstab.'};
-function route(){const h=location.hash.replace('#','');const k=['karte','distanz','deklination','navigieren','anpeilen'].includes(h)?h:'aufbau';
-  $('m1').hidden=k!=='aufbau';$('m2').hidden=k!=='karte';$('m3').hidden=k!=='distanz';$('m4').hidden=k!=='deklination';$('m5').hidden=k!=='navigieren';$('m6').hidden=k!=='anpeilen';$('sub').textContent=SUBS[k];
+const SUBS={aufbau:'Modul 1 von 9: Aufbau. Tippe auf die Teile des Geräts, dreh Ring und Gerät, und prüf dein Wissen im Quiz. Danach jeden Schritt mit dem echten Kompass nachvollziehen.',karte:'Modul 2 von 9: Orientierung auf der Karte. Wähle dein Kartenblatt, norde es mit dem Kompass ein und lerne die drei Nordrichtungen kennen.',standort:'Modul 7 von 9: Standort bestimmen. Finde mit zwei oder drei Peilungen auf bekannte Punkte heraus, wo du auf der Karte stehst.',anpeilen:'Modul 6 von 9: Anpeilen. Visiere mit Spiegel und Kimme ein Ziel an, lies die Richtung ab und finde das Ziel auf deiner Karte.',navigieren:'Modul 5 von 9: Navigieren. Bestimme auf deinem Kartenblatt die Marschrichtung zu einem Ziel und übertrage sie mit dem MC-2 ins Gelände.',deklination:'Modul 4 von 9: Deklination. Warum die Nadel nicht genau zum Kartenrand zeigt, wie gross die Abweichung an deinem Ort ist und wie du sie am MC-2 einstellst.',distanz:'Modul 3 von 9: Distanz messen. Miss Strecken auf deinem Kartenblatt, schätze Distanzen, berechne Gehzeiten und bestimme deinen Schrittmassstab.'};
+function route(){const h=location.hash.replace('#','');const k=['karte','distanz','deklination','navigieren','anpeilen','standort'].includes(h)?h:'aufbau';
+  $('m1').hidden=k!=='aufbau';$('m2').hidden=k!=='karte';$('m3').hidden=k!=='distanz';$('m4').hidden=k!=='deklination';$('m5').hidden=k!=='navigieren';$('m6').hidden=k!=='anpeilen';$('m7').hidden=k!=='standort';$('sub').textContent=SUBS[k];
   document.querySelectorAll('#mods [data-mod]').forEach(a=>a.classList.toggle('on',a.dataset.mod===k));
   if(k==='karte'){m2Init();if(M.map)setTimeout(()=>{M.map.invalidateSize();m2Draw()},50)}
   if(k==='distanz')d3Setup();
   if(k==='deklination')d4Draw();
   if(k==='navigieren')n5Setup();
-  if(k==='anpeilen')p6Setup();}
+  if(k==='anpeilen')p6Setup();
+  if(k==='standort')r7Setup();}
 window.addEventListener('hashchange',route);route();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 draw();
