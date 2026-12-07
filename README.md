@@ -34,7 +34,7 @@ Nordwärts ist eine interaktive Lern-App für den Spiegelkompass Suunto MC-2. Si
 | 6 | Anpeilen | ✅ | Standort auf dem eigenen Blatt, verstecktes Ziel im schematischen Gelände, durch die Kimme zielen, Ring im Spiegelbild auf Rot in Rot (auch live mit dem iPhone), Peilung auf die Karte übertragen und Ziel aufdecken, mit Hinweis bei vergessener Deklination |
 | 7 | Standort bestimmen | ✅ | Rückwärtseinschnitt: Übung mit drei Punkten und realistischen Ablesefehlern, Linien durch die Punkte, Fehlerdreieck, Standort tippen und auflösen; Modus «Eigene Peilungen im Gelände» mit LV95-Koordinaten des Schnittpunkts und GPS-Kontrolle |
 | 8 | Signale mit dem Spiegel | ✅ | Spiegelsignal nach Suunto (V-Finger), Draufsicht-Simulation mit Reflexionsgesetz und Blinken; Trainer für das alpine Notsignal (6×/min) und die Antwort (3×/min) mit Zeitachse, Ton und Bildschirm als Lampe; Helikopterzeichen Y/N; Notrufnummern Schweiz (SAC-Notfallblatt) |
-| 9 | Hangneigung | geplant | Klinometer des MC-2, Hangneigungsklassen, Bezug zu Lawinengefahr |
+| 9 | Hangneigung | ✅ | Klinometer nach Suunto (Index 270°, Kompass auf der Seite), Ableseübung; Hangneigungsklassen ab 30° auf dem eigenen Blatt; steilste Stelle (über 20 m) und Mittel aus dem Höhenmodell zwischen zwei Punkten; Rechner für Höhenkurven (Äquidistanz 10/20 m); Vergleich mit dem iPhone; SLF-Zahlen zu 30/35/40° |
 
 Das gewählte Kartenblatt gilt für alle Kartenmodule und wird lokal auf dem Gerät gespeichert. Die App setzt kein Blatt voraus.
 
@@ -56,6 +56,7 @@ Sensoren und Standort funktionieren nur über HTTPS. In der claude.ai-Vorschau s
 | Landeskarten 1:25 000 / 1:50 000 | swisstopo WMTS (`ch.swisstopo.pixelkarte-farbe-pk25.noscale`, `…-pk50.noscale`) | Kartenhintergrund in Modul 2 und 3 | Open Government Data, Quellenangabe «© swisstopo» |
 | Blatteinteilung LK25 / LK50 | swisstopo API (`ch.swisstopo.pixelkarte-pk25.metadata`, `…-pk50.metadata`) | Kartenblatt suchen nach Nummer, Name, Standort | wie oben |
 | Wanderwege | swisstopo WMTS (`ch.swisstopo.swisstlm3d-wanderwege`) | Overlay in Modul 3 | wie oben |
+| Hangneigungsklassen ab 30° | swisstopo WMTS (`ch.swisstopo.hangneigung-ueber_30`) | Overlay in Modul 9 | wie oben |
 | Höhenprofil | swisstopo Profil-Dienst (`/rest/services/profile.json`) | Auf-/Abstieg und Profil in Modul 3 | wie oben |
 | Routen entlang Wegen | [BRouter](https://brouter.de), Profil `hiking-mountain` | Weglänge in Modul 3 | Wegdaten © OpenStreetMap-Mitwirkende (ODbL); öffentlicher Server, faire Nutzung |
 | Deklination | World Magnetic Model WMM2025 (NOAA NCEI / BGS), gültig bis November 2029; berechnet mit [geomagnetism](https://github.com/naturalatlas/geomagnetism) (`lib/wmm2025.min.js`) | Modul 4 | WMM: gemeinfrei (US-Regierung); Bibliothek Apache-2.0, Lizenztext in `lib/GEOMAGNETISM-LICENSE.txt` |
@@ -131,14 +132,15 @@ flowchart LR
     M6["Modul 6<br>Anpeilen"]
     M7["Modul 7<br>Standort"]
     M8["Modul 8<br>Signale"]
+    M9["Modul 9<br>Hangneigung"]
     LS[("localStorage<br>Kartenblatt, Fortschritt,<br>Messungen")]
   end
   SW["sw.js<br>Offline-Cache"] --- App
   S["iPhone-Sensoren<br>Ausrichtung, Lage, GPS"] --> M1 & M2 & M3
-  W["swisstopo WMTS<br>Karten, Wanderwege"] --> M2 & M3 & M5 & M6 & M7
+  W["swisstopo WMTS<br>Karten, Wanderwege"] --> M2 & M3 & M5 & M6 & M7 & M9
   A["swisstopo API<br>Blatteinteilung, Profil"] --> M2 & M3
   B["BRouter<br>Routing (OSM)"] --> M3
-  M1 & M2 & M3 & M4 & M5 & M6 & M7 & M8 --- LS
+  M1 & M2 & M3 & M4 & M5 & M6 & M7 & M8 & M9 --- LS
 ```
 
 | Datei | Zweck |
@@ -167,7 +169,6 @@ Kartenfunktionen brauchen Internetzugang. iPhone-Sensoren lassen sich nur über 
 
 ## Roadmap
 
-- Modul 9 (siehe Tabelle oben)
 - Native iOS-App (SwiftUI, CoreLocation) mit magnetischer und geografischer Richtung, Offline-Karten
 
 ## Lizenz
