@@ -132,23 +132,13 @@ Karten-cm × Massstabszahl / 100 = Meter im Gelände. Bei 1:25 000 entspricht 1 
 
 Nordwärts läuft vollständig im Browser: Die Module holen Karten und Daten direkt bei swisstopo und BRouter, ein Service Worker hält App und Kartenblätter offline bereit. Es gibt kein eigenes Backend; GitHub Pages liefert nur die Dateien aus.
 
-| Datei | Zweck |
-|---|---|
-| `index.html` | Markup aller Module |
-| `css/app.css` | Gestaltung |
-| `js/core.js` | Gemeinsame Helfer: Koordinaten LV95 ↔ WGS84, Meridiankonvergenz, Formatierung |
-| `js/sheet.js` | Globale Blattwahl (swisstopo-API) und gemeinsamer Kartenaufbau (Landeskarte, km-Gitter, Zoom/Home-Knöpfe) |
-| `js/offline.js` | Offline-Paket pro Kartenblatt |
-| `js/sensors.js` | iPhone-Sensoren: Ausrichtung, Neigung, GPS |
-| `js/m1-aufbau.js` … `js/m9-hangneigung.js` | Je ein Modul |
-| `js/app.js` | Navigation, Routing, Service-Worker-Registrierung |
-| `tests/` | Browser-Tests (pytest + Playwright, swisstopo und BRouter gemockt) |
-| `.github/workflows/tests.yml` | Führt die Tests bei jedem Push aus |
-| `lib/` | Leaflet 1.9.4 und WMM2025-Bibliothek, mit Lizenzen |
-| `fonts/` | Barlow-Schriften mit Lizenz |
-| `sw.js` | Service Worker: eigene Dateien zuerst aus dem Netz, offline aus dem Cache; Kacheln aus Offline-Blatt oder begrenztem Laufzeit-Cache |
-| `manifest.webmanifest` | Web-App-Manifest für den Home-Bildschirm |
-| `icon-*.png` | App-Symbole |
+```
+index.html, css/   Markup und Gestaltung
+js/                ein Skript pro Modul (m1–m9) plus gemeinsamer Kern
+sw.js              Service Worker (offline)
+lib/, fonts/       Leaflet, WMM2025, Barlow – mit Lizenzen
+tests/             Browser-Tests, laufen bei jedem Push
+```
 
 Es gibt keinen Build-Schritt und kein Backend. Alle externen Dienste werden direkt aus dem Browser aufgerufen.
 
