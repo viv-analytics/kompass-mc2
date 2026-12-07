@@ -128,9 +128,9 @@ Karten-cm × Massstabszahl / 100 = Meter im Gelände. Bei 1:25 000 entspricht 1 
 
 ## Architektur
 
-![Architektur: Web-App mit Modulen, externe Dienste, Speicher im Browser, GitHub-Pipeline](docs/architektur.drawio.svg)
+![Architektur: Gerät und Dienste im Netz (swisstopo, BRouter, GitHub Pages) liefern an die Web-App im Browser; Service Worker und Cache Storage halten App und Karten offline, die Module speichern im localStorage](docs/architektur.drawio.svg)
 
-Die Grafik ist eine `.drawio.svg`: GitHub zeigt sie als Bild, [draw.io](https://app.diagrams.net) öffnet sie direkt zum Bearbeiten (Datei › Öffnen). Beim Speichern in draw.io das Format `.drawio.svg` beibehalten.
+Quelle ist `docs/architektur.drawio` (natives draw.io, gebaut mit dem Skill drawio-design). `docs/architektur.drawio.svg` ist der Export mit eingebetteten Schriften und eingebettetem Modell: GitHub zeigt ihn als Bild, draw.io öffnet ihn ebenfalls zum Bearbeiten.
 
 | Datei | Zweck |
 |---|---|
