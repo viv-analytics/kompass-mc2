@@ -128,27 +128,9 @@ Karten-cm × Massstabszahl / 100 = Meter im Gelände. Bei 1:25 000 entspricht 1 
 
 ## Architektur
 
-```mermaid
-flowchart LR
-  subgraph App["index.html + js/ (Vanilla JS, ohne Build)"]
-    M1["Modul 1<br>Aufbau + Live"]
-    M2["Modul 2<br>Einnorden"]
-    M3["Modul 3<br>Distanz"]
-    M4["Modul 4<br>Deklination<br>(WMM2025 lokal)"]
-    M5["Modul 5<br>Navigieren"]
-    M6["Modul 6<br>Anpeilen"]
-    M7["Modul 7<br>Standort"]
-    M8["Modul 8<br>Signale"]
-    M9["Modul 9<br>Hangneigung"]
-    LS[("localStorage<br>Kartenblatt, Fortschritt,<br>Messungen")]
-  end
-  SW["sw.js<br>App-Cache, Kachel-Cache (2500),<br>Offline-Blätter"] --- App
-  S["iPhone-Sensoren<br>Ausrichtung, Lage, GPS"] --> M1 & M2 & M3
-  W["swisstopo WMTS<br>Karten, Wanderwege"] --> M2 & M3 & M5 & M6 & M7 & M9
-  A["swisstopo API<br>Blatteinteilung, Profil"] --> M2 & M3
-  B["BRouter<br>Routing (OSM)"] --> M3
-  M1 & M2 & M3 & M4 & M5 & M6 & M7 & M8 & M9 --- LS
-```
+![Architektur: Web-App mit Modulen, externe Dienste, Speicher im Browser, GitHub-Pipeline](docs/architektur.drawio.svg)
+
+Die Grafik ist eine `.drawio.svg`: GitHub zeigt sie als Bild, [draw.io](https://app.diagrams.net) öffnet sie direkt zum Bearbeiten (Datei › Öffnen). Beim Speichern in draw.io das Format `.drawio.svg` beibehalten.
 
 | Datei | Zweck |
 |---|---|
