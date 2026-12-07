@@ -33,7 +33,7 @@ Nordwärts ist eine interaktive Lern-App für den Spiegelkompass Suunto MC-2. Si
 | 5 | Navigieren | ✅ | Start und Ziel auf dem eigenen Blatt setzen, virtuellen MC-2 anlegen, Ring an den Gitterlinien ausrichten, Marschrichtung ablesen; im Gelände drehen bis Rot in Rot (auch live mit dem iPhone), Weg auf der Karte mit Aufschlüsselung der Fehler (Ring, Deklination); Zwischenziele, Auffanglinie, Vorhalten |
 | 6 | Anpeilen | ✅ | Standort auf dem eigenen Blatt, verstecktes Ziel im schematischen Gelände, durch die Kimme zielen, Ring im Spiegelbild auf Rot in Rot (auch live mit dem iPhone), Peilung auf die Karte übertragen und Ziel aufdecken, mit Hinweis bei vergessener Deklination |
 | 7 | Standort bestimmen | ✅ | Rückwärtseinschnitt: Übung mit drei Punkten und realistischen Ablesefehlern, Linien durch die Punkte, Fehlerdreieck, Standort tippen und auflösen; Modus «Eigene Peilungen im Gelände» mit LV95-Koordinaten des Schnittpunkts und GPS-Kontrolle |
-| 8 | Signale mit dem Spiegel | geplant | Signalisieren mit dem Spiegel des MC-2 |
+| 8 | Signale mit dem Spiegel | ✅ | Spiegelsignal nach Suunto (V-Finger), Draufsicht-Simulation mit Reflexionsgesetz und Blinken; Trainer für das alpine Notsignal (6×/min) und die Antwort (3×/min) mit Zeitachse, Ton und Bildschirm als Lampe; Helikopterzeichen Y/N; Notrufnummern Schweiz (SAC-Notfallblatt) |
 | 9 | Hangneigung | geplant | Klinometer des MC-2, Hangneigungsklassen, Bezug zu Lawinengefahr |
 
 Das gewählte Kartenblatt gilt für alle Kartenmodule und wird lokal auf dem Gerät gespeichert. Die App setzt kein Blatt voraus.
@@ -130,6 +130,7 @@ flowchart LR
     M5["Modul 5<br>Navigieren"]
     M6["Modul 6<br>Anpeilen"]
     M7["Modul 7<br>Standort"]
+    M8["Modul 8<br>Signale"]
     LS[("localStorage<br>Kartenblatt, Fortschritt,<br>Messungen")]
   end
   SW["sw.js<br>Offline-Cache"] --- App
@@ -137,7 +138,7 @@ flowchart LR
   W["swisstopo WMTS<br>Karten, Wanderwege"] --> M2 & M3 & M5 & M6 & M7
   A["swisstopo API<br>Blatteinteilung, Profil"] --> M2 & M3
   B["BRouter<br>Routing (OSM)"] --> M3
-  M1 & M2 & M3 & M4 & M5 & M6 & M7 --- LS
+  M1 & M2 & M3 & M4 & M5 & M6 & M7 & M8 --- LS
 ```
 
 | Datei | Zweck |
@@ -166,7 +167,7 @@ Kartenfunktionen brauchen Internetzugang. iPhone-Sensoren lassen sich nur über 
 
 ## Roadmap
 
-- Module 8–9 (siehe Tabelle oben)
+- Modul 9 (siehe Tabelle oben)
 - Native iOS-App (SwiftUI, CoreLocation) mit magnetischer und geografischer Richtung, Offline-Karten
 
 ## Lizenz

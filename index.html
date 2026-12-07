@@ -30,6 +30,9 @@ h1{font-size:clamp(32px,4.4vw,48px)}h2{font-size:26px}h3{font-size:18px;margin-b
 .band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
 header p{color:var(--mut);max-width:62ch;margin:.5em 0 0}header .tagline{color:var(--ink);font:600 clamp(18px,2vw,22px)/1.25 "Barlow Condensed",Barlow,sans-serif;margin:.2em 0 0;letter-spacing:.01em}
 .scroll{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+#mods{flex-wrap:wrap;overflow:visible;gap:6px}
+.chip .cn{font-weight:600;margin-right:6px}.chip.todo{border-style:dashed;opacity:.75}
+@media(max-width:760px){#mods .chip{padding:8px 12px}#mods .chip:not(.on) .ct{display:none}#mods .chip .cn{margin-right:0}#mods .chip.on .cn{margin-right:6px}}
 .chip{flex:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--mut);background:transparent;white-space:nowrap}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip small{opacity:.7;margin-left:4px}
@@ -75,9 +78,9 @@ table.stack{table-layout:fixed}.stack th,.stack td{white-space:normal;overflow-w
 .warn{color:var(--acc);font-weight:500}
 .lvl{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--line) 0 33.3%,#f0c419 33.3% 38.9%,#e8862a 38.9% 44.4%,#d42a20 44.4% 50%,#7b2c8f 50% 100%);position:relative;margin-top:10px}
 .lvl i{position:absolute;top:-5px;width:3px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
-#m2,#m3,#m4,#m5,#m6,#m7{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);max-width:1240px;margin:0 auto;padding-top:0}
+#m2,#m3,#m4,#m5,#m6,#m7,#m8{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);max-width:1240px;margin:0 auto;padding-top:0}
 main[hidden],#m2[hidden]{display:none!important}
-#m2>div:first-child,#m3>div:first-child,#m4>div:first-child,#m5>div:first-child,#m6>div:first-child,#m7>div:first-child{position:sticky;top:12px;align-self:start}
+#m2>div:first-child,#m3>div:first-child,#m4>div:first-child,#m5>div:first-child,#m6>div:first-child,#m7>div:first-child,#m8>div:first-child{position:sticky;top:12px;align-self:start}
 .mapbox{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#e9ede4}
 #mapRot{position:absolute;left:-20.72%;top:-20.72%;width:141.43%;height:141.43%;transform-origin:50% 50%}
 #lmap{position:absolute;inset:0;background:#e9ede4}
@@ -104,7 +107,9 @@ main[hidden],#m2[hidden]{display:none!important}
 .mapbar .ctl{flex:1 1 100%;margin:0}.zgrp{display:flex;gap:0}.zgrp .btn{min-width:48px;font-size:20px;line-height:1;padding:0}.zgrp .btn:first-child{border-radius:8px 0 0 8px}.zgrp .btn:last-child{border-radius:0 8px 8px 0;border-left:0}
 .rgrp{display:flex;gap:8px;flex-wrap:wrap}
 .mapbar[hidden],.rgrp[hidden]{display:none}
-#m4[hidden],#m5[hidden],#m6[hidden],#m7[hidden]{display:none}#map7{position:absolute;inset:0;background:#e9ede4}
+#m4[hidden],#m5[hidden],#m6[hidden],#m7[hidden],#m8[hidden]{display:none}
+.s8yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}.s8yn figure{margin:0;text-align:center}.s8yn svg{width:100%;max-width:130px;height:auto}.s8yn figcaption{font-size:14px;color:var(--mut)}.s8yn b{color:var(--ink)}
+#s8Lamp{position:fixed;inset:0;z-index:9999;background:#fff;opacity:0;pointer-events:none;transition:opacity .08s}#s8Lamp.on{opacity:1}#s8Lamp[hidden]{display:none}#map7{position:absolute;inset:0;background:#e9ede4}
 .r7row{display:grid;grid-template-columns:30px minmax(0,1fr) 92px auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.r7row input{font:16px Barlow,sans-serif;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
 .r7row .note{display:block}
 @media(max-width:600px){.r7row{grid-template-columns:26px minmax(0,1fr) 76px auto;gap:6px}.r7row .btn{padding:0 10px}}#r7UBtns[hidden]{display:none}#map6{position:absolute;inset:0;background:#e9ede4}#m6 #mapbox6{aspect-ratio:4/3}
@@ -117,7 +122,7 @@ ol.steps{padding-left:22px;margin:10px 0 0}ol.steps>li{margin:0 0 14px}ol.steps>
 .hl4 td{font-weight:600;color:var(--ink)}
 .tg{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;margin-right:10px}.tg input{width:20px;height:20px;accent-color:var(--acc)}
 a.chip{text-decoration:none}
-@media(max-width:900px){#m2,#m3,#m4,#m5,#m6,#m7{grid-template-columns:minmax(0,1fr)}#m2>div:first-child,#m3>div:first-child,#m4>div:first-child,#m5>div:first-child,#m6>div:first-child,#m7>div:first-child{position:static}}
+@media(max-width:900px){#m2,#m3,#m4,#m5,#m6,#m7,#m8{grid-template-columns:minmax(0,1fr)}#m2>div:first-child,#m3>div:first-child,#m4>div:first-child,#m5>div:first-child,#m6>div:first-child,#m7>div:first-child,#m8>div:first-child{position:static}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.fig{position:static}.fig svg{max-height:none}}
 @media(prefers-reduced-motion:no-preference){#cap,#ndl,#arw{transition:transform .35s cubic-bezier(.3,.8,.3,1)}}
 </style>
@@ -647,6 +652,75 @@ a.chip{text-decoration:none}
   </section>
 </main>
 
+<main class="band" id="m8" hidden>
+  <div>
+    <div class="card fig4">
+      <h3>Sonnenlicht aufs Ziel lenken</h3>
+      <svg id="s8f" viewBox="0 0 400 330" role="img" aria-label="Draufsicht: Sonne, Spiegel und Ziel"></svg>
+      <div class="ctl" style="margin:6px 0 0"><label for="s8a">Spiegel drehen <b id="s8ao"></b></label><input type="range" id="s8a" min="0" max="179.5" step="0.5" value="90"><button class="btn" data-s8a="-0.5">◀</button><button class="btn" data-s8a="0.5">▶</button></div>
+      <div class="row"><button class="btn" id="s8Blink">Blinken</button><button class="btn" id="s8New">Neue Lage</button></div>
+      <div class="stat" id="s8St"></div>
+      <p class="note">Draufsicht, vereinfacht in der Ebene. Der Lichtfleck trifft das Ziel, wenn der Spiegel den Winkel zwischen Sonne und Ziel genau halbiert.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="card">
+      <h2>Signalisieren mit dem Spiegel des MC-2</h2>
+      <ol class="field">
+        <li>Zwei Finger als V mit gestrecktem Arm vor dich halten, so dass das Ziel zwischen den Fingern liegt.</li>
+        <li>Den offenen Spiegel aufrecht nahe vor das Auge halten und drehen, bis das reflektierte Sonnenlicht auf die Finger fällt.</li>
+        <li>Den Spiegel leicht hin und her kippen: Der Lichtfleck streicht über das Ziel und erzeugt Blitze.</li>
+      </ol>
+      <p class="note">Nach der Suunto-Anleitung für Spiegelkompasse. Ein Lichtblitz ist bei Sonne kilometerweit sichtbar, auch für Helikopter.</p>
+    </div>
+
+    <div class="card">
+      <h2>Alpines Notsignal</h2>
+      <p style="margin:6px 0 0"><b>Zuerst immer telefonisch alarmieren.</b> Das Notsignal hilft, wenn kein Netz da ist oder Retter dich suchen.</p>
+      <table class="kv" style="margin-top:8px"><tbody>
+        <tr><td><b>Notsignal</b></td><td style="white-space:normal;text-align:left;width:auto">6 Zeichen pro Minute (alle 10 s), dann 1 Minute Pause, wiederholen</td></tr>
+        <tr><td><b>Antwort</b></td><td style="white-space:normal;text-align:left;width:auto">3 Zeichen pro Minute (alle 20 s), dann 1 Minute Pause</td></tr>
+        <tr><td><b>Zeichen</b></td><td style="white-space:normal;text-align:left;width:auto">Spiegelblitz, Lampe, Pfeife, Rufen</td></tr>
+      </tbody></table>
+      <svg id="s8tl" viewBox="0 0 400 70" role="img" aria-label="Zeitachse von zwei Minuten Notsignal" style="width:100%;height:auto;margin-top:10px"></svg>
+      <div class="row"><button class="btn pri" id="s8Sos">Notsignal üben</button><button class="btn" id="s8Ans">Antwort üben</button><button class="btn" id="s8Stop" disabled>Stopp</button></div>
+      <div class="row"><label class="tg"><input type="checkbox" id="s8Full"> Bildschirm als Lampe (Vollbild)</label><label class="tg"><input type="checkbox" id="s8Snd"> Ton</label></div>
+      <div class="stat" id="s8T"><span>Bereit.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Zeichen für den Helikopter</h3>
+      <div class="s8yn">
+        <figure><svg viewBox="0 0 120 150" role="img" aria-label="Beide Arme schräg nach oben: Y"><circle cx="60" cy="30" r="12" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M60 42 V95 M60 95 L45 140 M60 95 L75 140 M60 52 L25 12 M60 52 L95 12" stroke="var(--ink)" stroke-width="5" fill="none" stroke-linecap="round"/></svg><figcaption><b>Y – Yes</b><br>Wir brauchen Hilfe</figcaption></figure>
+        <figure><svg viewBox="0 0 120 150" role="img" aria-label="Ein Arm schräg nach oben, einer schräg nach unten: N"><circle cx="60" cy="30" r="12" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M60 42 V95 M60 95 L45 140 M60 95 L75 140 M60 52 L95 12 M60 52 L25 92" stroke="var(--ink)" stroke-width="5" fill="none" stroke-linecap="round"/></svg><figcaption><b>N – No</b><br>Keine Hilfe nötig</figcaption></figure>
+      </div>
+      <p class="note">Die Arme bilden die Buchstaben. Beim Anflug den Standort nicht verlassen und lose Gegenstände sichern.</p>
+    </div>
+
+    <div class="card">
+      <h3>Notrufnummern Schweiz</h3>
+      <table class="kv"><tbody>
+        <tr><td>Rega (Luftrettung)</td><td><b>1414</b> oder Rega-App</td></tr>
+        <tr><td>Internationaler Notruf</td><td><b>112</b> (auch ohne PIN)</td></tr>
+        <tr><td>Polizei</td><td>117</td></tr>
+        <tr><td>Kanton Wallis</td><td>144</td></tr>
+      </tbody></table>
+      <p class="note">Gemäss SAC-Notfallblatt. Die Rega-App übermittelt beim Alarm deinen Standort.</p>
+    </div>
+
+    <div class="card">
+      <h3>Feldübung</h3>
+      <ol class="field">
+        <li>Bei Sonne ein Ziel in 100–300 m wählen, z. B. ein Haus oder einen Baum, und eine zweite Person dort hinstellen.</li>
+        <li>Mit V-Fingern zielen und den Lichtfleck auf die Finger bringen, dann blinken. Die Person meldet, ob sie die Blitze sieht.</li>
+        <li>Das Notsignal-Muster einmal vollständig geben und die Antwort üben.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<div id="s8Lamp" hidden></div>
+
 <script>
 {
 const CX=200,CY=540,RED='#d42a20',INK='#1b1b1b';
@@ -790,8 +864,8 @@ document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>
 $('newTask').addEventListener('click',()=>{S.T=5*(2+Math.floor(Math.random()*68));draw()});
 $('tEx').addEventListener('click',()=>setMode('ex'));$('tLv').addEventListener('click',()=>setMode('lv'));$('tQz').addEventListener('click',()=>setMode('qz'));
 $('qGo').addEventListener('click',qStart);
-const LINKS={0:'aufbau',1:'karte',2:'distanz',3:'deklination',4:'navigieren',5:'anpeilen',6:'standort'};
-$('mods').innerHTML=MODS.map((m,i)=>LINKS[i]!==undefined?`<a class="chip" href="#${LINKS[i]}" data-mod="${LINKS[i]}">${i+1} ${m}</a>`:`<span class="chip">${i+1} ${m}<small>folgt</small></span>`).join('');
+const LINKS={0:'aufbau',1:'karte',2:'distanz',3:'deklination',4:'navigieren',5:'anpeilen',6:'standort',7:'signale'};
+$('mods').innerHTML=MODS.map((m,i)=>LINKS[i]!==undefined?`<a class="chip" href="#${LINKS[i]}" data-mod="${LINKS[i]}" title="${m}" aria-label="Modul ${i+1}: ${m}"><span class="cn">${i+1}</span><span class="ct">${m}</span></a>`:`<span class="chip todo" title="${m} (folgt)" aria-label="Modul ${i+1}: ${m}, folgt"><span class="cn">${i+1}</span><span class="ct">${m} <small>folgt</small></span></span>`).join('');
 /* ---------- Live-Sensoren ---------- */
 const L={got:false,hx:0,hy:0,n:0,acc:null,beta:null,gamma:null,samples:null,raf:0,held:null,geo:null,cmp:[]};
 try{const v=JSON.parse(localStorage.getItem('mc2-cmp')||'[]');if(Array.isArray(v))L.cmp=v.filter(r=>typeof r.m==='number'&&typeof r.i==='number').slice(-30)}catch(e){}
@@ -1505,10 +1579,66 @@ document.querySelectorAll('input[name=r7d]').forEach(r=>r.addEventListener('chan
 $('r7Zin').addEventListener('click',()=>R7.map&&R7.map.setZoom(Math.min(18,R7.map.getZoom()+1)));
 $('r7Zout').addEventListener('click',()=>R7.map&&R7.map.setZoom(Math.max(11,R7.map.getZoom()-1)));
 $('r7Home').addEventListener('click',()=>{const s=SH.sel;if(!R7.map||!s)return;const b=s.bbox;R7.map.setView(wgs((b[0]+b[2])/2,(b[1]+b[3])/2),s.scale===25?14:13)});
+/* ---------- Modul 8: Signale mit dem Spiegel ---------- */
+const S8={sun:0,tgt:0,a:90,blink:null,flashes:0,timer:null,t0:0,mode:null,ac:null,lastSig:-1};
+function s8New(){let k=0;do{S8.sun=Math.random()*360;S8.tgt=Math.random()*360;k++}while((Math.abs(norm(S8.sun-S8.tgt))<35||Math.abs(norm(S8.sun-S8.tgt))>160)&&k<100);
+  S8.a=Math.round(Math.random()*180*2)/2%180;S8.flashes=0;s8Draw()}
+const s8Ref=a=>{/* Reflexion: Spiegelnormale in Richtung a bzw. a+180; Licht kommt aus Richtung sun */
+  const n=[Math.sin(a*Math.PI/180),Math.cos(a*Math.PI/180)],s=[Math.sin(S8.sun*Math.PI/180),Math.cos(S8.sun*Math.PI/180)],d=[-s[0],-s[1]],k=d[0]*n[0]+d[1]*n[1],r=[d[0]-2*k*n[0],d[1]-2*k*n[1]];
+  return(Math.atan2(r[0],r[1])*180/Math.PI+360)%360};
+function s8Draw(off=0){
+  const a=S8.a+off,beam=s8Ref(a),err=norm(beam-S8.tgt),hit=Math.abs(err)<=1.5,C=[200,175],P=(az,r)=>[C[0]+r*Math.sin(az*Math.PI/180),C[1]-r*Math.cos(az*Math.PI/180)];
+  const[sx,sy]=P(S8.sun,145),[tx,ty]=P(S8.tgt,140),[bx,by]=P(beam,150),[f1x,f1y]=P(S8.tgt-6,60),[f2x,f2y]=P(S8.tgt+6,60),[fcx,fcy]=P(S8.tgt,44);
+  const m1=P(a+90,22),m2=P(a-90,22);
+  $('s8f').innerHTML=`<circle cx="${C[0]}" cy="${C[1]}" r="150" fill="none" stroke="var(--line)" stroke-dasharray="2 5"/>
+   <line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${C[0]}" y2="${C[1]}" stroke="#e0a800" stroke-width="2" stroke-dasharray="5 4"/>
+   <g transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)})"><circle r="13" fill="#f4c20d"/>${[0,45,90,135,180,225,270,315].map(q=>`<line x1="${(17*Math.sin(q*Math.PI/180)).toFixed(1)}" y1="${(-17*Math.cos(q*Math.PI/180)).toFixed(1)}" x2="${(24*Math.sin(q*Math.PI/180)).toFixed(1)}" y2="${(-24*Math.cos(q*Math.PI/180)).toFixed(1)}" stroke="#f4c20d" stroke-width="2.5"/>`).join('')}</g>
+   <line x1="${C[0]}" y1="${C[1]}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${hit?'#39ff14':'#f4c20d'}" stroke-width="${hit?5:3}" opacity=".9"/>
+   <g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)})"><rect x="-12" y="-9" width="24" height="18" fill="var(--ink)"/><path d="M-15 -9 L0 -22 L15 -9Z" fill="var(--ink)"/>${hit?'<circle r="26" fill="none" stroke="#39ff14" stroke-width="3"/>':''}</g>
+   <line x1="${C[0]}" y1="${C[1]}" x2="${f1x.toFixed(1)}" y2="${f1y.toFixed(1)}" stroke="#c58b6a" stroke-width="5" stroke-linecap="round"/><line x1="${C[0]}" y1="${C[1]}" x2="${f2x.toFixed(1)}" y2="${f2y.toFixed(1)}" stroke="#c58b6a" stroke-width="5" stroke-linecap="round"/>
+   ${hit?`<circle cx="${fcx.toFixed(1)}" cy="${fcy.toFixed(1)}" r="7" fill="#fff59d" stroke="#e0a800"/>`:''}
+   <line x1="${m1[0].toFixed(1)}" y1="${m1[1].toFixed(1)}" x2="${m2[0].toFixed(1)}" y2="${m2[1].toFixed(1)}" stroke="#8d9aa0" stroke-width="6" stroke-linecap="round"/>
+   <circle cx="${C[0]}" cy="${C[1]}" r="5" fill="var(--ink)"/>
+   <text x="${sx.toFixed(1)}" y="${(sy+38).toFixed(1)}" text-anchor="middle" font-size="12" fill="var(--mut)" font-family="Barlow">Sonne</text>
+   <text x="${tx.toFixed(1)}" y="${(ty+26).toFixed(1)}" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="Barlow">Ziel</text>`;
+  $('s8a').value=S8.a;$('s8ao').textContent=S8.a.toFixed(1)+'°';
+  const st=$('s8St');st.className='stat'+(hit?' good':'');
+  st.innerHTML=hit?`<span>Licht auf den Fingern: Das Ziel sieht dich.${S8.flashes?` Blitze: ${S8.flashes}`:''}</span>`:`<span>Lichtfleck ${Math.abs(err).toFixed(1)}° ${err>0?'rechts':'links'} vom Ziel.</span>`;
+  return hit;
+}
+function s8BlinkRun(){if(S8.blink)return;let t=0,was=false;S8.flashes=0;
+  S8.blink=setInterval(()=>{t++;const off=2.5*Math.sin(t/3);const h=s8Draw(off);if(h&&!was)S8.flashes++;was=h;if(t>60){clearInterval(S8.blink);S8.blink=null;s8Draw()}},50)}
+/* Notsignal-Trainer */
+function s8Beep(){if(!$('s8Snd').checked)return;try{S8.ac=S8.ac||new (window.AudioContext||window.webkitAudioContext)();const o=S8.ac.createOscillator(),g=S8.ac.createGain();o.frequency.value=2800;g.gain.value=.25;o.connect(g);g.connect(S8.ac.destination);o.start();o.stop(S8.ac.currentTime+.6)}catch(e){}}
+function s8Flash(){const L=$('s8Lamp');if($('s8Full').checked){L.hidden=false;requestAnimationFrame(()=>L.classList.add('on'));setTimeout(()=>{L.classList.remove('on');setTimeout(()=>{L.hidden=true},120)},900)}
+  const T=$('s8T');T.classList.add('good');setTimeout(()=>T.classList.remove('good'),900);s8Beep()}
+function s8Tl(){
+  const per=S8.mode==='ans'?20:10,n=S8.mode==='ans'?3:6,W=380,x0=10,sx=W/120,el=S8.timer?((Date.now()-S8.t0)/1000)%120:-1;
+  let t=`<line x1="${x0}" y1="40" x2="${x0+W}" y2="40" stroke="var(--line)" stroke-width="2"/><rect x="${x0+60*sx}" y="30" width="${60*sx}" height="20" fill="var(--line)" opacity=".5"/><text x="${x0+90*sx}" y="44" text-anchor="middle" font-size="11" fill="var(--mut)" font-family="Barlow">Pause</text>`;
+  for(let i=0;i<n;i++){const x=x0+i*per*sx;t+=`<rect x="${(x-3).toFixed(1)}" y="26" width="6" height="28" rx="2" fill="${S8.mode?'var(--acc)':'var(--mut)'}"/>`}
+  [0,30,60,90,120].forEach(v=>t+=`<text x="${x0+v*sx}" y="66" text-anchor="middle" font-size="10" fill="var(--mut)" font-family="Barlow">${v} s</text>`);
+  t+=`<text x="${x0}" y="16" font-size="11" fill="var(--ink)" font-family="Barlow">${S8.mode==='ans'?'Antwort: alle 20 s, 3× pro Minute':'Notsignal: alle 10 s, 6× pro Minute'}</text>`;
+  if(el>=0)t+=`<line x1="${(x0+el*sx).toFixed(1)}" y1="22" x2="${(x0+el*sx).toFixed(1)}" y2="58" stroke="var(--ink)" stroke-width="2"/>`;
+  $('s8tl').innerHTML=t;
+}
+function s8Start(mode){s8Stop();S8.mode=mode;S8.t0=Date.now();S8.lastSig=-1;$('s8Stop').disabled=false;
+  try{S8.ac=S8.ac||new (window.AudioContext||window.webkitAudioContext)();S8.ac.resume&&S8.ac.resume()}catch(e){}
+  S8.timer=setInterval(s8Tick,200);s8Tick()}
+function s8Tick(){const per=S8.mode==='ans'?20:10,n=S8.mode==='ans'?3:6,el=(Date.now()-S8.t0)/1000,cyc=el%120,k=Math.floor(cyc/per);
+  const sig=Math.floor(el/120)*10+k;
+  if(cyc<60&&k<n&&sig!==S8.lastSig){S8.lastSig=sig;s8Flash()}
+  const nextIn=cyc<60&&k<n-1?per-(cyc%per):120-cyc;
+  $('s8T').innerHTML=`<span class="big">${Math.ceil(nextIn)} s</span><span>${cyc<60?`Zeichen ${Math.min(k+1,n)} von ${n}. Nächstes in ${Math.ceil(nextIn)} s.`:`Pause: auf Antwort achten. Nächste Runde in ${Math.ceil(nextIn)} s.`}</span>`;s8Tl()}
+function s8Stop(){if(S8.timer)clearInterval(S8.timer);S8.timer=null;S8.mode=S8.mode||null;$('s8Stop').disabled=true;$('s8T').innerHTML='<span>Bereit.</span>';const L=$('s8Lamp');L.classList.remove('on');L.hidden=true;s8Tl()}
+$('s8a').addEventListener('input',e=>{S8.a=+e.target.value;s8Draw()});
+document.querySelectorAll('[data-s8a]').forEach(b=>b.addEventListener('click',()=>{S8.a=((S8.a+ +b.dataset.s8a)%180+180)%180;s8Draw()}));
+$('s8Blink').addEventListener('click',s8BlinkRun);$('s8New').addEventListener('click',s8New);
+$('s8Sos').addEventListener('click',()=>s8Start('sos'));$('s8Ans').addEventListener('click',()=>s8Start('ans'));$('s8Stop').addEventListener('click',()=>{S8.mode=null;s8Stop()});
+s8New();s8Tl();
 /* ---------- Navigation ---------- */
-const SUBS={aufbau:'Modul 1 von 9: Aufbau. Tippe auf die Teile des Geräts, dreh Ring und Gerät, und prüf dein Wissen im Quiz. Danach jeden Schritt mit dem echten Kompass nachvollziehen.',karte:'Modul 2 von 9: Orientierung auf der Karte. Wähle dein Kartenblatt, norde es mit dem Kompass ein und lerne die drei Nordrichtungen kennen.',standort:'Modul 7 von 9: Standort bestimmen. Finde mit zwei oder drei Peilungen auf bekannte Punkte heraus, wo du auf der Karte stehst.',anpeilen:'Modul 6 von 9: Anpeilen. Visiere mit Spiegel und Kimme ein Ziel an, lies die Richtung ab und finde das Ziel auf deiner Karte.',navigieren:'Modul 5 von 9: Navigieren. Bestimme auf deinem Kartenblatt die Marschrichtung zu einem Ziel und übertrage sie mit dem MC-2 ins Gelände.',deklination:'Modul 4 von 9: Deklination. Warum die Nadel nicht genau zum Kartenrand zeigt, wie gross die Abweichung an deinem Ort ist und wie du sie am MC-2 einstellst.',distanz:'Modul 3 von 9: Distanz messen. Miss Strecken auf deinem Kartenblatt, schätze Distanzen, berechne Gehzeiten und bestimme deinen Schrittmassstab.'};
-function route(){const h=location.hash.replace('#','');const k=['karte','distanz','deklination','navigieren','anpeilen','standort'].includes(h)?h:'aufbau';
-  $('m1').hidden=k!=='aufbau';$('m2').hidden=k!=='karte';$('m3').hidden=k!=='distanz';$('m4').hidden=k!=='deklination';$('m5').hidden=k!=='navigieren';$('m6').hidden=k!=='anpeilen';$('m7').hidden=k!=='standort';$('sub').textContent=SUBS[k];
+const SUBS={aufbau:'Modul 1 von 9: Aufbau. Tippe auf die Teile des Geräts, dreh Ring und Gerät, und prüf dein Wissen im Quiz. Danach jeden Schritt mit dem echten Kompass nachvollziehen.',karte:'Modul 2 von 9: Orientierung auf der Karte. Wähle dein Kartenblatt, norde es mit dem Kompass ein und lerne die drei Nordrichtungen kennen.',signale:'Modul 8 von 9: Signale mit dem Spiegel. Lenke Sonnenlicht gezielt auf ein Ziel, übe das alpine Notsignal und die Zeichen für den Helikopter.',standort:'Modul 7 von 9: Standort bestimmen. Finde mit zwei oder drei Peilungen auf bekannte Punkte heraus, wo du auf der Karte stehst.',anpeilen:'Modul 6 von 9: Anpeilen. Visiere mit Spiegel und Kimme ein Ziel an, lies die Richtung ab und finde das Ziel auf deiner Karte.',navigieren:'Modul 5 von 9: Navigieren. Bestimme auf deinem Kartenblatt die Marschrichtung zu einem Ziel und übertrage sie mit dem MC-2 ins Gelände.',deklination:'Modul 4 von 9: Deklination. Warum die Nadel nicht genau zum Kartenrand zeigt, wie gross die Abweichung an deinem Ort ist und wie du sie am MC-2 einstellst.',distanz:'Modul 3 von 9: Distanz messen. Miss Strecken auf deinem Kartenblatt, schätze Distanzen, berechne Gehzeiten und bestimme deinen Schrittmassstab.'};
+function route(){const h=location.hash.replace('#','');const k=['karte','distanz','deklination','navigieren','anpeilen','standort','signale'].includes(h)?h:'aufbau';
+  $('m1').hidden=k!=='aufbau';$('m2').hidden=k!=='karte';$('m3').hidden=k!=='distanz';$('m4').hidden=k!=='deklination';$('m5').hidden=k!=='navigieren';$('m6').hidden=k!=='anpeilen';$('m7').hidden=k!=='standort';$('m8').hidden=k!=='signale';if(k!=='signale'&&typeof s8Stop==='function'&&S8.timer){S8.mode=null;s8Stop()}$('sub').textContent=SUBS[k];
   document.querySelectorAll('#mods [data-mod]').forEach(a=>a.classList.toggle('on',a.dataset.mod===k));
   if(k==='karte'){m2Init();if(M.map)setTimeout(()=>{M.map.invalidateSize();m2Draw()},50)}
   if(k==='distanz')d3Setup();
