@@ -258,3 +258,19 @@ def test_lv95_umrechnung_bern(page):
         pytest.skip("lv95 nicht global verfügbar")
     e, n = page.evaluate("lv95(46.95108,7.43864)")
     assert abs(e - 2600000) < 2 and abs(n - 1200000) < 2
+
+
+def test_offline_paket_ui(page):
+    choose_sheet(page)
+    page.click("#sheetBtn")
+    page.wait_for_selector("#offGo")
+    n = page.evaluate("offTiles(SH.sel).length")
+    assert 300 < n < 3000, n
+    urls = page.evaluate("offTiles(SH.sel)")
+    assert len(set(urls)) == len(urls)
+    assert any("pk25.noscale" in u and "/15/" in u for u in urls)
+    assert str(n) in page.inner_text("#shOff")
+    page.click("#offGo")   # ohne Service Worker (http) -> klare Meldung, kein Fehler
+    page.wait_for_timeout(200)
+    assert "Service Worker" in page.inner_text("#shOff")
+    assert page.errors == []

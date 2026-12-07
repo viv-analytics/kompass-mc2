@@ -41,7 +41,7 @@ $('shForm').addEventListener('submit',e=>{e.preventDefault();shSearch($('shQ').v
 $('shGeo').addEventListener('click',shGeo);
 /* Globale Blattwahl im Kopf: Knopf, Panel, Overlays */
 function sheetUI(){const s=SH.sel,b=$('sheetBtn');b.innerHTML=s?`Kartenblatt: <b>LK${s.scale} ${esc(s.nr)} ${esc(s.name)}</b>`:'Kartenblatt wählen';b.classList.toggle('pri',!s)}
-function sheetOpen(o){const p=$('sheetPanel');p.hidden=!o;$('sheetBtn').setAttribute('aria-expanded',String(o));if(o){shRender();setTimeout(()=>(SH.scale?$('shQ'):p.querySelector('input[name=sc]')).focus(),0)}}
+function sheetOpen(o){const p=$('sheetPanel');p.hidden=!o;$('sheetBtn').setAttribute('aria-expanded',String(o));if(o){shRender();if(typeof offUI==='function')offUI();setTimeout(()=>(SH.scale?$('shQ'):p.querySelector('input[name=sc]')).focus(),0)}}
 function sheetChanged(){shRender();sheetUI();if(typeof route==='function')route();if(typeof offUI==='function')offUI()}
 $('sheetBtn').addEventListener('click',()=>sheetOpen($('sheetPanel').hidden));
 $('sheetClose').addEventListener('click',()=>{sheetOpen(false);$('sheetBtn').focus()});
